@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "harbor",
+    "meeting_id": "DEMO-MTG-01",
+    "record": "dataset/meetings/harbor.json",
+    "segments": [
+      "For this synthetic project, the agreed storage location for P-0101 is ZONE-B until installation.",
+      "Perhaps we could install P-0101 in ROOM-305. This is a suggestion only, not an agreed change.",
+      "The approved installation location in the sample register for P-0101 remains ROOM-405.",
+      "We have not selected a delivery gate for the next shipment. We need that information confirmed."
+    ]
+  },
+  {
+    "slug": "harbor-v2",
+    "meeting_id": "DEMO-MTG-01-V2",
+    "record": "dataset/meetings/harbor-v2.json",
+    "segments": [
+      "The agreed storage location for P-0101 is ZONE-C."
+    ]
+  },
+  {
+    "slug": "harbor-v3",
+    "meeting_id": "DEMO-MTG-01-V3",
+    "record": "dataset/meetings/harbor-v3.json",
+    "segments": [
+      "Replace decision DEMO-MTG-01-D2-STORAGE: the agreed storage location for P-0101 is ZONE-B."
+    ]
+  },
+  {
+    "slug": "cedar",
+    "meeting_id": "DEMO-MTG-02",
+    "record": "dataset/meetings/cedar.json",
+    "segments": [
+      "For this synthetic project, the agreed storage location for P-0201 is ZONE-B until installation.",
+      "Perhaps we could install P-0201 in ROOM-305. This is a suggestion only, not an agreed change.",
+      "The approved installation location in the sample register for P-0201 remains ROOM-405.",
+      "We have not selected a delivery gate for the next shipment. We need that information confirmed."
+    ]
+  },
+  {
+    "slug": "cedar-v2",
+    "meeting_id": "DEMO-MTG-02-V2",
+    "record": "dataset/meetings/cedar-v2.json",
+    "segments": [
+      "The agreed storage location for P-0201 is ZONE-C."
+    ]
+  },
+  {
+    "slug": "cedar-v3",
+    "meeting_id": "DEMO-MTG-02-V3",
+    "record": "dataset/meetings/cedar-v3.json",
+    "segments": [
+      "Replace decision DEMO-MTG-02-D2-STORAGE: the agreed storage location for P-0201 is ZONE-B."
+    ]
+  },
+  {
+    "slug": "meridian",
+    "meeting_id": "DEMO-MTG-03",
+    "record": "dataset/meetings/meridian.json",
+    "segments": [
+      "For this synthetic project, the agreed storage location for P-0301 is ZONE-B until installation.",
+      "Perhaps we could install P-0301 in ROOM-305. This is a suggestion only, not an agreed change.",
+      "The approved installation location in the sample register for P-0301 remains ROOM-405.",
+      "We have not selected a delivery gate for the next shipment. We need that information confirmed."
+    ]
+  },
+  {
+    "slug": "meridian-v2",
+    "meeting_id": "DEMO-MTG-03-V2",
+    "record": "dataset/meetings/meridian-v2.json",
+    "segments": [
+      "The agreed storage location for P-0301 is ZONE-C."
+    ]
+  },
+  {
+    "slug": "meridian-v3",
+    "meeting_id": "DEMO-MTG-03-V3",
+    "record": "dataset/meetings/meridian-v3.json",
+    "segments": [
+      "Replace decision DEMO-MTG-03-D2-STORAGE: the agreed storage location for P-0301 is ZONE-B."
+    ]
+  },
+  {
+    "slug": "ridge",
+    "meeting_id": "DEMO-MTG-04",
+    "record": "dataset/meetings/ridge.json",
+    "segments": [
+      "For this synthetic project, the agreed storage location for P-0401 is ZONE-B until installation.",
+      "Perhaps we could install P-0401 in ROOM-305. This is a suggestion only, not an agreed change.",
+      "The approved installation location in the sample register for P-0401 remains ROOM-405.",
+      "We have not selected a delivery gate for the next shipment. We need that information confirmed."
+    ]
+  },
+  {
+    "slug": "ridge-v2",
+    "meeting_id": "DEMO-MTG-04-V2",
+    "record": "dataset/meetings/ridge-v2.json",
+    "segments": [
+      "The agreed storage location for P-0401 is ZONE-C."
+    ]
+  },
+  {
+    "slug": "ridge-v3",
+    "meeting_id": "DEMO-MTG-04-V3",
+    "record": "dataset/meetings/ridge-v3.json",
+    "segments": [
+      "Replace decision DEMO-MTG-04-D2-STORAGE: the agreed storage location for P-0401 is ZONE-B."
+    ]
+  },
+  {
+    "slug": "atlas",
+    "meeting_id": "DEMO-MTG-05",
+    "record": "dataset/meetings/atlas.json",
+    "segments": [
+      "For this synthetic project, the agreed storage location for P-0501 is ZONE-B until installation.",
+      "Perhaps we could install P-0501 in ROOM-305. This is a suggestion only, not an agreed change.",
+      "The approved installation location in the sample register for P-0501 remains ROOM-405.",
+      "We have not selected a delivery gate for the next shipment. We need that information confirmed."
+    ]
+  },
+  {
+    "slug": "atlas-v2",
+    "meeting_id": "DEMO-MTG-05-V2",
+    "record": "dataset/meetings/atlas-v2.json",
+    "segments": [
+      "The agreed storage location for P-0501 is ZONE-C."
+    ]
+  },
+  {
+    "slug": "atlas-v3",
+    "meeting_id": "DEMO-MTG-05-V3",
+    "record": "dataset/meetings/atlas-v3.json",
+    "segments": [
+      "Replace decision DEMO-MTG-05-D2-STORAGE: the agreed storage location for P-0501 is ZONE-B."
+    ]
+  },
+  {
+    "slug": "quay",
+    "meeting_id": "DEMO-MTG-06",
+    "record": "dataset/meetings/quay.json",
+    "segments": [
+      "For this synthetic project, the agreed storage location for P-0601 is ZONE-B until installation.",
+      "Perhaps we could install P-0601 in ROOM-305. This is a suggestion only, not an agreed change.",
+      "The approved installation location in the sample register for P-0601 remains ROOM-405.",
+      "We have not selected a delivery gate for the next shipment. We need that information confirmed."
+    ]
+  },
+  {
+    "slug": "quay-v2",
+    "meeting_id": "DEMO-MTG-06-V2",
+    "record": "dataset/meetings/quay-v2.json",
+    "segments": [
+      "The agreed storage location for P-0601 is ZONE-C."
+    ]
+  },
+  {
+    "slug": "quay-v3",
+    "meeting_id": "DEMO-MTG-06-V3",
+    "record": "dataset/meetings/quay-v3.json",
+    "segments": [
+      "Replace decision DEMO-MTG-06-D2-STORAGE: the agreed storage location for P-0601 is ZONE-B."
+    ]
+  }
+]

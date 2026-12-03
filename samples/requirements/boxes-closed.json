@@ -1,0 +1,11 @@
+{
+    "requirement_id":  "boxes-closed-v1",
+    "project_id":  "harbor-v1",
+    "subject":  "any box",
+    "statement":  "Any box should be closed, not open.",
+    "asset_id":  null,
+    "source":  {
+                   "document_id":  "samples/requirements/boxes-closed.json",
+                   "locator":  "/statement (user-defined test requirement)"
+               }
+}

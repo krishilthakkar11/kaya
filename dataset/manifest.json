@@ -1,0 +1,275 @@
+{
+  "version": "1.0",
+  "synthetic": true,
+  "projects": [
+    {
+      "id": "harbor-v1",
+      "name": "Harbor Data Centre",
+      "split": "development",
+      "record": "dataset/projects/harbor.json",
+      "documents": [
+        "dataset/documents/harbor-po.pdf",
+        "dataset/documents/harbor-delivery.pdf",
+        "dataset/documents/harbor-allocation.pdf"
+      ],
+      "site_plan": "dataset/plans/harbor.png"
+    },
+    {
+      "id": "cedar-v1",
+      "name": "Cedar Hospital",
+      "split": "development",
+      "record": "dataset/projects/cedar.json",
+      "documents": [
+        "dataset/documents/cedar-po.pdf",
+        "dataset/documents/cedar-delivery.pdf",
+        "dataset/documents/cedar-allocation.pdf"
+      ],
+      "site_plan": "dataset/plans/cedar.png"
+    },
+    {
+      "id": "meridian-v1",
+      "name": "Meridian Campus",
+      "split": "development",
+      "record": "dataset/projects/meridian.json",
+      "documents": [
+        "dataset/documents/meridian-po.pdf",
+        "dataset/documents/meridian-delivery.pdf",
+        "dataset/documents/meridian-allocation.pdf"
+      ],
+      "site_plan": "dataset/plans/meridian.png"
+    },
+    {
+      "id": "ridge-v1",
+      "name": "Ridge Utilities",
+      "split": "development",
+      "record": "dataset/projects/ridge.json",
+      "documents": [
+        "dataset/documents/ridge-po.pdf",
+        "dataset/documents/ridge-delivery.pdf",
+        "dataset/documents/ridge-allocation.pdf"
+      ],
+      "site_plan": "dataset/plans/ridge.png"
+    },
+    {
+      "id": "atlas-v1",
+      "name": "Atlas Research Facility",
+      "split": "evaluation",
+      "record": "dataset/projects/atlas.json",
+      "documents": [
+        "dataset/documents/atlas-po.pdf",
+        "dataset/documents/atlas-delivery.pdf",
+        "dataset/documents/atlas-allocation.pdf"
+      ],
+      "site_plan": "dataset/plans/atlas.png"
+    },
+    {
+      "id": "quay-v1",
+      "name": "Quay Commercial Build",
+      "split": "evaluation",
+      "record": "dataset/projects/quay.json",
+      "documents": [
+        "dataset/documents/quay-po.pdf",
+        "dataset/documents/quay-delivery.pdf",
+        "dataset/documents/quay-allocation.pdf"
+      ],
+      "site_plan": "dataset/plans/quay.png"
+    }
+  ],
+  "meetings": [
+    {
+      "id": "DEMO-MTG-01",
+      "project_id": "harbor-v1",
+      "name": "Harbor Data Centre coordination",
+      "record": "dataset/meetings/harbor.json",
+      "audio": "dataset/audio/harbor.wav",
+      "synthetic": true,
+      "default": true,
+      "duration_seconds": 31.927
+    },
+    {
+      "id": "DEMO-MTG-01-V2",
+      "project_id": "harbor-v1",
+      "name": "Harbor Data Centre update 2",
+      "record": "dataset/meetings/harbor-v2.json",
+      "audio": "dataset/audio/harbor-v2.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 5.239
+    },
+    {
+      "id": "DEMO-MTG-01-V3",
+      "project_id": "harbor-v1",
+      "name": "Harbor Data Centre update 3",
+      "record": "dataset/meetings/harbor-v3.json",
+      "audio": "dataset/audio/harbor-v3.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 9.028
+    },
+    {
+      "id": "DEMO-MTG-02",
+      "project_id": "cedar-v1",
+      "name": "Cedar Hospital coordination",
+      "record": "dataset/meetings/cedar.json",
+      "audio": "dataset/audio/cedar.wav",
+      "synthetic": true,
+      "default": true,
+      "duration_seconds": 32.037
+    },
+    {
+      "id": "DEMO-MTG-02-V2",
+      "project_id": "cedar-v1",
+      "name": "Cedar Hospital update 2",
+      "record": "dataset/meetings/cedar-v2.json",
+      "audio": "dataset/audio/cedar-v2.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 5.279
+    },
+    {
+      "id": "DEMO-MTG-02-V3",
+      "project_id": "cedar-v1",
+      "name": "Cedar Hospital update 3",
+      "record": "dataset/meetings/cedar-v3.json",
+      "audio": "dataset/audio/cedar-v3.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 9.103
+    },
+    {
+      "id": "DEMO-MTG-03",
+      "project_id": "meridian-v1",
+      "name": "Meridian Campus coordination",
+      "record": "dataset/meetings/meridian.json",
+      "audio": "dataset/audio/meridian.wav",
+      "synthetic": true,
+      "default": true,
+      "duration_seconds": 32.092
+    },
+    {
+      "id": "DEMO-MTG-03-V2",
+      "project_id": "meridian-v1",
+      "name": "Meridian Campus update 2",
+      "record": "dataset/meetings/meridian-v2.json",
+      "audio": "dataset/audio/meridian-v2.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 5.294
+    },
+    {
+      "id": "DEMO-MTG-03-V3",
+      "project_id": "meridian-v1",
+      "name": "Meridian Campus update 3",
+      "record": "dataset/meetings/meridian-v3.json",
+      "audio": "dataset/audio/meridian-v3.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 9.138
+    },
+    {
+      "id": "DEMO-MTG-04",
+      "project_id": "ridge-v1",
+      "name": "Ridge Utilities coordination",
+      "record": "dataset/meetings/ridge.json",
+      "audio": "dataset/audio/ridge.wav",
+      "synthetic": true,
+      "default": true,
+      "duration_seconds": 32.032
+    },
+    {
+      "id": "DEMO-MTG-04-V2",
+      "project_id": "ridge-v1",
+      "name": "Ridge Utilities update 2",
+      "record": "dataset/meetings/ridge-v2.json",
+      "audio": "dataset/audio/ridge-v2.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 5.279
+    },
+    {
+      "id": "DEMO-MTG-04-V3",
+      "project_id": "ridge-v1",
+      "name": "Ridge Utilities update 3",
+      "record": "dataset/meetings/ridge-v3.json",
+      "audio": "dataset/audio/ridge-v3.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 9.093
+    },
+    {
+      "id": "DEMO-MTG-05",
+      "project_id": "atlas-v1",
+      "name": "Atlas Research Facility coordination",
+      "record": "dataset/meetings/atlas.json",
+      "audio": "dataset/audio/atlas.wav",
+      "synthetic": true,
+      "default": true,
+      "duration_seconds": 32.247
+    },
+    {
+      "id": "DEMO-MTG-05-V2",
+      "project_id": "atlas-v1",
+      "name": "Atlas Research Facility update 2",
+      "record": "dataset/meetings/atlas-v2.json",
+      "audio": "dataset/audio/atlas-v2.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 5.344
+    },
+    {
+      "id": "DEMO-MTG-05-V3",
+      "project_id": "atlas-v1",
+      "name": "Atlas Research Facility update 3",
+      "record": "dataset/meetings/atlas-v3.json",
+      "audio": "dataset/audio/atlas-v3.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 9.263
+    },
+    {
+      "id": "DEMO-MTG-06",
+      "project_id": "quay-v1",
+      "name": "Quay Commercial Build coordination",
+      "record": "dataset/meetings/quay.json",
+      "audio": "dataset/audio/quay.wav",
+      "synthetic": true,
+      "default": true,
+      "duration_seconds": 32.247
+    },
+    {
+      "id": "DEMO-MTG-06-V2",
+      "project_id": "quay-v1",
+      "name": "Quay Commercial Build update 2",
+      "record": "dataset/meetings/quay-v2.json",
+      "audio": "dataset/audio/quay-v2.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 5.344
+    },
+    {
+      "id": "DEMO-MTG-06-V3",
+      "project_id": "quay-v1",
+      "name": "Quay Commercial Build update 3",
+      "record": "dataset/meetings/quay-v3.json",
+      "audio": "dataset/audio/quay-v3.wav",
+      "synthetic": true,
+      "default": false,
+      "duration_seconds": 9.238
+    }
+  ],
+  "counts": {
+    "projects": 6,
+    "scenarios": 126,
+    "development_cases": 84,
+    "evaluation_cases": 42,
+    "images": 42,
+    "pdfs": 24,
+    "audio": 18
+  },
+  "limitations": [
+    "Rendered images are not real construction photographs.",
+    "Offline checks use reviewed fixture observations, not image inference.",
+    "Expected answers test software behavior, not field or model accuracy.",
+    "Evaluation projects are separate from development projects."
+  ]
+}

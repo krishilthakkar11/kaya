@@ -1,0 +1,27 @@
+{
+  "meeting_id": "home-lab-conflict-v1-discussion",
+  "project_id": "home-lab-conflict-v1",
+  "occurred_at": "2026-12-02T10:00:00+05:30",
+  "synthetic": true,
+  "extraction_method": "manual_annotations",
+  "segments": [
+    {
+      "segment_id": "S1",
+      "start_seconds": 0,
+      "end_seconds": 8,
+      "text": "We agreed that UNIT-A should be installed in ROOM-305."
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "home-lab-conflict-v1-discussion-D1",
+      "asset_id": "UNIT-A",
+      "topic": "installation_location",
+      "value": "ROOM-305",
+      "status": "recorded_decision",
+      "segment_id": "S1",
+      "quote": "We agreed that UNIT-A should be installed in ROOM-305.",
+      "supersedes": null
+    }
+  ]
+}

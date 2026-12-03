@@ -1,0 +1,223 @@
+[
+  {
+    "id": "H01",
+    "setup": "UNIT-A in ROOM-405",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H01.jpg"
+  },
+  {
+    "id": "H02",
+    "setup": "UNIT-A in ROOM-305",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H02.jpg"
+  },
+  {
+    "id": "H03",
+    "setup": "UNIT-B in ROOM-305",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H03.jpg"
+  },
+  {
+    "id": "H04",
+    "setup": "UNIT-B in ROOM-405",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H04.jpg"
+  },
+  {
+    "id": "H05",
+    "setup": "Cover the asset ID; keep model and room visible",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H05.jpg"
+  },
+  {
+    "id": "H06",
+    "setup": "Photograph UNIT-A without any room sign",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H06.jpg"
+  },
+  {
+    "id": "H07",
+    "setup": "UNIT-X beside ROOM-405",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H07.jpg"
+  },
+  {
+    "id": "H08",
+    "setup": "Show both unit labels without a unique unit-to-room link",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H08.jpg"
+  },
+  {
+    "id": "H09",
+    "setup": "Show competing room signs without one clear current room",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H09.jpg"
+  },
+  {
+    "id": "H10",
+    "setup": "Use a shipping destination label instead of a current-room sign",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H10.jpg"
+  },
+  {
+    "id": "H11",
+    "setup": "Take a photo where the asset ID cannot be read",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H11.jpg"
+  },
+  {
+    "id": "H12",
+    "setup": "UNIT-A in ROOM-405 from a different readable angle",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H12.jpg"
+  },
+  {
+    "id": "H13",
+    "setup": "Reuse H01 photo with changed allocations",
+    "request": {
+      "project_id": "home-lab-changed-v2",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H13.jpg"
+  },
+  {
+    "id": "H14",
+    "setup": "Reuse H02 photo with changed allocations",
+    "request": {
+      "project_id": "home-lab-changed-v2",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H14.jpg"
+  },
+  {
+    "id": "H15",
+    "setup": "UNIT-A in ROOM-405 with conflicting meeting",
+    "request": {
+      "project_id": "home-lab-conflict-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H15.jpg"
+  },
+  {
+    "id": "H16",
+    "setup": "UNIT-A in ROOM-305 with conflicting meeting",
+    "request": {
+      "project_id": "home-lab-conflict-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H16.jpg"
+  },
+  {
+    "id": "H17",
+    "setup": "UNIT-A in ROOM-405 with suggestion only",
+    "request": {
+      "project_id": "home-lab-proposal-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H17.jpg"
+  },
+  {
+    "id": "H18",
+    "setup": "UNIT-A in ROOM-305 with suggestion only",
+    "request": {
+      "project_id": "home-lab-proposal-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H18.jpg"
+  },
+  {
+    "id": "H19",
+    "setup": "UNIT-B and room readable; cover only model line",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation"
+    },
+    "filename": "H19.jpg"
+  },
+  {
+    "id": "H20",
+    "setup": "UNIT-A in ROOM-405; manually enter UNIT-B to test disagreement",
+    "request": {
+      "project_id": "home-lab-v1",
+      "check_type": "placement",
+      "question": "Does this exact unit belong in this room for final installation?",
+      "purpose": "installation",
+      "asset_id": "UNIT-B"
+    },
+    "filename": "H20.jpg"
+  }
+]

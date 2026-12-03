@@ -1,0 +1,27 @@
+{
+  "meeting_id": "DEMO-MTG-04-V2",
+  "project_id": "ridge-v1",
+  "occurred_at": "2026-12-04T11:00:00+05:30",
+  "synthetic": true,
+  "extraction_method": "manual_annotations",
+  "segments": [
+    {
+      "segment_id": "S1",
+      "start_seconds": 0,
+      "end_seconds": 4.779,
+      "text": "The agreed storage location for P-0401 is ZONE-C."
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEMO-MTG-04-D2-STORAGE",
+      "asset_id": "P-0401",
+      "topic": "storage_location",
+      "value": "ZONE-C",
+      "status": "recorded_decision",
+      "segment_id": "S1",
+      "quote": "The agreed storage location for P-0401 is ZONE-C.",
+      "supersedes": null
+    }
+  ]
+}

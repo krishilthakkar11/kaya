@@ -1,0 +1,27 @@
+{
+  "meeting_id": "DEMO-MTG-06-V2",
+  "project_id": "quay-v1",
+  "occurred_at": "2026-12-06T11:00:00+05:30",
+  "synthetic": true,
+  "extraction_method": "manual_annotations",
+  "segments": [
+    {
+      "segment_id": "S1",
+      "start_seconds": 0,
+      "end_seconds": 4.844,
+      "text": "The agreed storage location for P-0601 is ZONE-C."
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEMO-MTG-06-D2-STORAGE",
+      "asset_id": "P-0601",
+      "topic": "storage_location",
+      "value": "ZONE-C",
+      "status": "recorded_decision",
+      "segment_id": "S1",
+      "quote": "The agreed storage location for P-0601 is ZONE-C.",
+      "supersedes": null
+    }
+  ]
+}

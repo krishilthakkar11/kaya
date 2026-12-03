@@ -1,0 +1,27 @@
+{
+  "meeting_id": "DEMO-MTG-05-V3",
+  "project_id": "atlas-v1",
+  "occurred_at": "2026-12-05T12:00:00+05:30",
+  "synthetic": true,
+  "extraction_method": "manual_annotations",
+  "segments": [
+    {
+      "segment_id": "S1",
+      "start_seconds": 0,
+      "end_seconds": 8.763,
+      "text": "Replace decision DEMO-MTG-05-D2-STORAGE: the agreed storage location for P-0501 is ZONE-B."
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEMO-MTG-05-D3-STORAGE",
+      "asset_id": "P-0501",
+      "topic": "storage_location",
+      "value": "ZONE-B",
+      "status": "recorded_decision",
+      "segment_id": "S1",
+      "quote": "Replace decision DEMO-MTG-05-D2-STORAGE: the agreed storage location for P-0501 is ZONE-B.",
+      "supersedes": "DEMO-MTG-05-D2-STORAGE"
+    }
+  ]
+}

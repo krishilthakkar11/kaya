@@ -1,0 +1,64 @@
+{
+  "project_id": "atlas-v1",
+  "sample_data": true,
+  "order_id": "DEMO-PO-005",
+  "order_lines": [
+    {
+      "line_id": "L1",
+      "model": "DEMO-PUMP-05",
+      "quantity": 15,
+      "unit": "each",
+      "previously_received": 4,
+      "source": {
+        "document_id": "dataset/projects/atlas.json",
+        "locator": "/order_lines/0"
+      }
+    },
+    {
+      "line_id": "L2",
+      "model": "DEMO-VALVE-05",
+      "quantity": 6,
+      "unit": "each",
+      "previously_received": 0,
+      "source": {
+        "document_id": "dataset/projects/atlas.json",
+        "locator": "/order_lines/1"
+      }
+    }
+  ],
+  "shipments": [
+    {
+      "shipment_id": "SHIP-005",
+      "lines": [
+        {
+          "order_line_id": "L1",
+          "expected_quantity": 2,
+          "source": {
+            "document_id": "dataset/projects/atlas.json",
+            "locator": "/shipments/0/lines/0"
+          }
+        }
+      ]
+    }
+  ],
+  "allocations": [
+    {
+      "asset_id": "P-0501",
+      "purpose": "storage",
+      "location_id": "ZONE-B",
+      "source": {
+        "document_id": "dataset/projects/atlas.json",
+        "locator": "/allocations/0"
+      }
+    },
+    {
+      "asset_id": "P-0501",
+      "purpose": "installation",
+      "location_id": "ROOM-405",
+      "source": {
+        "document_id": "dataset/projects/atlas.json",
+        "locator": "/allocations/1"
+      }
+    }
+  ]
+}

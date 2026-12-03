@@ -1,0 +1,23 @@
+{
+  "project_id": "sample-alpha-v1",
+  "sample_data": true,
+  "order_id": "DEMO-PO-001",
+  "order_lines": [
+    {"line_id": "L1", "model": "DEMO-PUMP-A", "quantity": 10, "unit": "each", "previously_received": 4,
+     "source": {"document_id": "samples/project.json", "locator": "/order_lines/0"}},
+    {"line_id": "L2", "model": "DEMO-VALVE-25", "quantity": 2, "unit": "each", "previously_received": 0,
+     "source": {"document_id": "samples/project.json", "locator": "/order_lines/1"}}
+  ],
+  "shipments": [
+    {"shipment_id": "DEMO-DELIVERY-01", "lines": [
+      {"order_line_id": "L1", "expected_quantity": 2,
+       "source": {"document_id": "samples/project.json", "locator": "/shipments/0/lines/0"}}
+    ]}
+  ],
+  "allocations": [
+    {"asset_id": "P-02", "purpose": "storage", "location_id": "ZONE-B",
+     "source": {"document_id": "samples/project.json", "locator": "/allocations/0"}},
+    {"asset_id": "P-02", "purpose": "installation", "location_id": "ROOM-405",
+     "source": {"document_id": "samples/project.json", "locator": "/allocations/1"}}
+  ]
+}

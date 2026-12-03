@@ -1,0 +1,11 @@
+{
+  "requirement_id": "water-purifier-fill-v1",
+  "project_id": "harbor-v1",
+  "subject": "water purifier",
+  "statement": "The water in the water purifier should be full.",
+  "asset_id": null,
+  "source": {
+    "document_id": "samples/requirements/water-purifier-full.json",
+    "locator": "/statement (user-defined test requirement)"
+  }
+}

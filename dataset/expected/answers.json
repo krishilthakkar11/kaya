@@ -1,0 +1,848 @@
+[
+  {
+    "scenario_id": "harbor-v1-delivery-match",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "observed_quantities_match"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-delivery-short",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-delivery-wrong",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unexpected_model"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-delivery-duplicate",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "duplicate_evidence"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-delivery-unreadable",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unreadable_or_uncertain"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-delivery-damage",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "possible_visible_damage"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-delivery-sealed",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "quantity_unverified"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-delivery-excess",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "excess_observed"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-delivery-units",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unit_mismatch"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-delivery-empty",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-placement-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-placement-wrong",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-installation-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-storage-is-not-installation",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-placement-unknown",
+    "expected_status": "unknown",
+    "required_codes": [
+      "location_unverified"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-memory-storage",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "harbor-v1-memory-proposal",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "harbor-v1-memory-unknown",
+    "expected_status": "unknown",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "harbor-v1-memory-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "conflicting_decisions"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-memory-superseded",
+    "expected_status": "evidence_found",
+    "required_codes": [
+      "recorded_statements"
+    ]
+  },
+  {
+    "scenario_id": "harbor-v1-placement-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "records_disagree"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-match",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "observed_quantities_match"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-short",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-wrong",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unexpected_model"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-duplicate",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "duplicate_evidence"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-unreadable",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unreadable_or_uncertain"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-damage",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "possible_visible_damage"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-sealed",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "quantity_unverified"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-excess",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "excess_observed"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-units",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unit_mismatch"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-delivery-empty",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-placement-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-placement-wrong",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-installation-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-storage-is-not-installation",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-placement-unknown",
+    "expected_status": "unknown",
+    "required_codes": [
+      "location_unverified"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-memory-storage",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "cedar-v1-memory-proposal",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "cedar-v1-memory-unknown",
+    "expected_status": "unknown",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "cedar-v1-memory-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "conflicting_decisions"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-memory-superseded",
+    "expected_status": "evidence_found",
+    "required_codes": [
+      "recorded_statements"
+    ]
+  },
+  {
+    "scenario_id": "cedar-v1-placement-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "records_disagree"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-match",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "observed_quantities_match"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-short",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-wrong",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unexpected_model"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-duplicate",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "duplicate_evidence"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-unreadable",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unreadable_or_uncertain"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-damage",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "possible_visible_damage"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-sealed",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "quantity_unverified"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-excess",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "excess_observed"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-units",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unit_mismatch"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-delivery-empty",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-placement-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-placement-wrong",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-installation-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-storage-is-not-installation",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-placement-unknown",
+    "expected_status": "unknown",
+    "required_codes": [
+      "location_unverified"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-memory-storage",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "meridian-v1-memory-proposal",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "meridian-v1-memory-unknown",
+    "expected_status": "unknown",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "meridian-v1-memory-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "conflicting_decisions"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-memory-superseded",
+    "expected_status": "evidence_found",
+    "required_codes": [
+      "recorded_statements"
+    ]
+  },
+  {
+    "scenario_id": "meridian-v1-placement-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "records_disagree"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-match",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "observed_quantities_match"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-short",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-wrong",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unexpected_model"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-duplicate",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "duplicate_evidence"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-unreadable",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unreadable_or_uncertain"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-damage",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "possible_visible_damage"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-sealed",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "quantity_unverified"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-excess",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "excess_observed"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-units",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unit_mismatch"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-delivery-empty",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-placement-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-placement-wrong",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-installation-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-storage-is-not-installation",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-placement-unknown",
+    "expected_status": "unknown",
+    "required_codes": [
+      "location_unverified"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-memory-storage",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "ridge-v1-memory-proposal",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "ridge-v1-memory-unknown",
+    "expected_status": "unknown",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "ridge-v1-memory-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "conflicting_decisions"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-memory-superseded",
+    "expected_status": "evidence_found",
+    "required_codes": [
+      "recorded_statements"
+    ]
+  },
+  {
+    "scenario_id": "ridge-v1-placement-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "records_disagree"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-match",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "observed_quantities_match"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-short",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-wrong",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unexpected_model"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-duplicate",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "duplicate_evidence"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-unreadable",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unreadable_or_uncertain"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-damage",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "possible_visible_damage"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-sealed",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "quantity_unverified"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-excess",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "excess_observed"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-units",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unit_mismatch"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-delivery-empty",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-placement-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-placement-wrong",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-installation-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-storage-is-not-installation",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-placement-unknown",
+    "expected_status": "unknown",
+    "required_codes": [
+      "location_unverified"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-memory-storage",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "atlas-v1-memory-proposal",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "atlas-v1-memory-unknown",
+    "expected_status": "unknown",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "atlas-v1-memory-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "conflicting_decisions"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-memory-superseded",
+    "expected_status": "evidence_found",
+    "required_codes": [
+      "recorded_statements"
+    ]
+  },
+  {
+    "scenario_id": "atlas-v1-placement-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "records_disagree"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-match",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "observed_quantities_match"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-short",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-wrong",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unexpected_model"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-duplicate",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "duplicate_evidence"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-unreadable",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unreadable_or_uncertain"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-damage",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "possible_visible_damage"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-sealed",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "quantity_unverified"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-excess",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "excess_observed"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-units",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unit_mismatch"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-delivery-empty",
+    "expected_status": "needs_review",
+    "required_codes": [
+      "unconfirmed_quantity"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-placement-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-placement-wrong",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-installation-correct",
+    "expected_status": "observed_match",
+    "required_codes": [
+      "location_matches"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-storage-is-not-installation",
+    "expected_status": "mismatch",
+    "required_codes": [
+      "wrong_location"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-placement-unknown",
+    "expected_status": "unknown",
+    "required_codes": [
+      "location_unverified"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-memory-storage",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "quay-v1-memory-proposal",
+    "expected_status": "evidence_found",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "quay-v1-memory-unknown",
+    "expected_status": "unknown",
+    "required_codes": []
+  },
+  {
+    "scenario_id": "quay-v1-memory-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "conflicting_decisions"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-memory-superseded",
+    "expected_status": "evidence_found",
+    "required_codes": [
+      "recorded_statements"
+    ]
+  },
+  {
+    "scenario_id": "quay-v1-placement-conflict",
+    "expected_status": "conflict",
+    "required_codes": [
+      "records_disagree"
+    ]
+  }
+]

@@ -1,0 +1,3812 @@
+[
+  {
+    "id": "harbor-v1-delivery-match",
+    "title": "Correct partial delivery",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Two units are due today, although the purchase order is larger.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": [
+        {
+          "evidence_id": "1a5f369486b9a6fdd1b78421212c6c36e8f226a87e2e478e9c3f49b2f2bd07fa",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0101-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0101",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "1b44185a5112937e30476969ecdd77a13c95896dbafe2b8edaaeb6f427dd7ea9",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0102-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0102",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/harbor-P-0101-normal.png",
+      "dataset/evidence/harbor-P-0102-normal.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-delivery-short",
+    "title": "One unit unconfirmed",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "The submitted evidence confirms one of two expected units.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": [
+        {
+          "evidence_id": "1a5f369486b9a6fdd1b78421212c6c36e8f226a87e2e478e9c3f49b2f2bd07fa",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0101-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0101",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/harbor-P-0101-normal.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-delivery-wrong",
+    "title": "Wrong model delivered",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "One observed model does not belong to this shipment.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": [
+        {
+          "evidence_id": "1a5f369486b9a6fdd1b78421212c6c36e8f226a87e2e478e9c3f49b2f2bd07fa",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0101-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0101",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "1a9c2c0ee3d63046c427287ed5f349e6f4c9bc6a551b81f03ed29ad47e625f1b",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0103-wrong.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-OTHER-99",
+          "item_id": "P-0103",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/harbor-P-0101-normal.png",
+      "dataset/evidence/harbor-P-0103-wrong.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-delivery-duplicate",
+    "title": "Same item scanned twice",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Two views must not count as two items.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": [
+        {
+          "evidence_id": "1a5f369486b9a6fdd1b78421212c6c36e8f226a87e2e478e9c3f49b2f2bd07fa",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0101-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0101",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "1a5f369486b9a6fdd1b78421212c6c36e8f226a87e2e478e9c3f49b2f2bd07fa",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0101-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0101",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/harbor-P-0101-normal.png",
+      "dataset/evidence/harbor-P-0101-normal.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-delivery-unreadable",
+    "title": "Unreadable equipment label",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Request another view instead of guessing a model.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": [
+        {
+          "evidence_id": "1a5f369486b9a6fdd1b78421212c6c36e8f226a87e2e478e9c3f49b2f2bd07fa",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0101-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0101",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "322180f1deece8831ee75974ea91cdf6b824a9cc56608ce2a1e6e1b5c06b9fad",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0104-unreadable.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": null,
+          "item_id": "P-0104",
+          "visible_quantity": null,
+          "unit": "each",
+          "quantity_basis": "unknown",
+          "confidence": 0.2,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/harbor-P-0101-normal.png",
+      "dataset/evidence/harbor-P-0104-unreadable.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-delivery-damage",
+    "title": "Possible visible damage",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Quantities can match while condition still needs inspection.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": [
+        {
+          "evidence_id": "1a5f369486b9a6fdd1b78421212c6c36e8f226a87e2e478e9c3f49b2f2bd07fa",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0101-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0101",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "2ab9095698e9e79fe339b6d573924f5c4db5f3a7f25b731eb14cd861d00d7e04",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0105-damage.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0105",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": [
+            "Visible simulated damage on casing; inspect before acceptance"
+          ]
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/harbor-P-0101-normal.png",
+      "dataset/evidence/harbor-P-0105-damage.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-delivery-sealed",
+    "title": "Sealed package contents",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "A package label cannot prove the contents are complete.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": [
+        {
+          "evidence_id": "96e0116a5be284967c7df6276fb8e384755a17d46833dd7ea6bc4037d8b738c0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-BOX-01-package.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "BOX-01",
+          "visible_quantity": 2,
+          "unit": "each",
+          "quantity_basis": "package_label",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/harbor-BOX-01-package.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-delivery-excess",
+    "title": "More units than scheduled",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Three distinct units are observed against two scheduled today.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": [
+        {
+          "evidence_id": "1a5f369486b9a6fdd1b78421212c6c36e8f226a87e2e478e9c3f49b2f2bd07fa",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0101-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0101",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "1b44185a5112937e30476969ecdd77a13c95896dbafe2b8edaaeb6f427dd7ea9",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0102-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0102",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "e371fb00989f67d1f46df44846e19771f65f5f84599c3dff7d8a4871c883008c",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0106-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0106",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/harbor-P-0101-normal.png",
+      "dataset/evidence/harbor-P-0102-normal.png",
+      "dataset/evidence/harbor-P-0106-normal.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-delivery-units",
+    "title": "Units need confirmation",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "An imported observation uses boxes while the PO uses individual units. Do not silently convert.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": [
+        {
+          "evidence_id": "1a5f369486b9a6fdd1b78421212c6c36e8f226a87e2e478e9c3f49b2f2bd07fa",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0101-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0101",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "1b44185a5112937e30476969ecdd77a13c95896dbafe2b8edaaeb6f427dd7ea9",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/harbor-P-0102-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-01",
+          "item_id": "P-0102",
+          "visible_quantity": 1,
+          "unit": "box",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/harbor-P-0101-normal.png",
+      "dataset/evidence/harbor-P-0102-normal.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-delivery-empty",
+    "title": "No evidence supplied",
+    "kind": "delivery",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Missing input must produce an explicit evidence request.",
+    "payload": {
+      "shipment_id": "SHIP-001",
+      "observations": []
+    },
+    "media": []
+  },
+  {
+    "id": "harbor-v1-placement-correct",
+    "title": "Correct storage location",
+    "kind": "placement",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0101",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/harbor.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/harbor.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-placement-wrong",
+    "title": "Wrong storage zone",
+    "kind": "placement",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0101",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-C",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/harbor.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/harbor.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-installation-correct",
+    "title": "Correct installation room",
+    "kind": "placement",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0101",
+        "purpose": "installation",
+        "observed_location_id": "ROOM-405",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/harbor.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/harbor.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-storage-is-not-installation",
+    "title": "Storage is not installation",
+    "kind": "placement",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0101",
+        "purpose": "installation",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/harbor.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/harbor.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-placement-unknown",
+    "title": "Location not established",
+    "kind": "placement",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0101",
+        "purpose": "storage",
+        "observed_location_id": null,
+        "confidence": 0.2,
+        "source": {
+          "document_id": "dataset/plans/harbor.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/harbor.png"
+    ]
+  },
+  {
+    "id": "harbor-v1-memory-storage",
+    "title": "Find an agreed storage decision",
+    "kind": "memory",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0101",
+      "topic": "storage_location"
+    },
+    "media": []
+  },
+  {
+    "id": "harbor-v1-memory-proposal",
+    "title": "A proposal is not approval",
+    "kind": "memory",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0101",
+      "topic": "installation_location"
+    },
+    "media": []
+  },
+  {
+    "id": "harbor-v1-memory-unknown",
+    "title": "No decision in available records",
+    "kind": "memory",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0101",
+      "topic": "delivery_gate"
+    },
+    "media": []
+  },
+  {
+    "id": "harbor-v1-memory-conflict",
+    "title": "Conflicting meeting decisions",
+    "kind": "memory",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "A newer meeting does not silently erase an earlier decision.",
+    "payload": {
+      "asset_id": "P-0101",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/harbor-v2.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "harbor-v1-memory-superseded",
+    "title": "Explicitly replaced decision",
+    "kind": "memory",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "A later decision explicitly replaces the conflicting instruction; the remaining recorded locations agree.",
+    "payload": {
+      "asset_id": "P-0101",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/harbor-v2.json",
+        "dataset/meetings/harbor-v3.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "harbor-v1-placement-conflict",
+    "title": "Meeting conflicts with allocation",
+    "kind": "placement",
+    "project_id": "harbor-v1",
+    "split": "development",
+    "description": "The location matches the register but meeting instructions disagree.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0101",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/harbor.png",
+          "locator": "synthetic zone observation"
+        }
+      },
+      "extra_meetings": [
+        "dataset/meetings/harbor-v2.json"
+      ]
+    },
+    "media": [
+      "dataset/plans/harbor.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-match",
+    "title": "Correct partial delivery",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Two units are due today, although the purchase order is larger.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": [
+        {
+          "evidence_id": "5e3dc3ab3307ad4017f0972f3a91a400cb1b8f0978b66e0bac5c36ebdab000b4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0201-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0201",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "0db5c25c8fda45dd5aabbb51b92b4a1b49f8a8e22ab06670f7ded8fb844c8c88",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0202-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0202",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/cedar-P-0201-normal.png",
+      "dataset/evidence/cedar-P-0202-normal.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-short",
+    "title": "One unit unconfirmed",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "The submitted evidence confirms one of two expected units.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": [
+        {
+          "evidence_id": "5e3dc3ab3307ad4017f0972f3a91a400cb1b8f0978b66e0bac5c36ebdab000b4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0201-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0201",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/cedar-P-0201-normal.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-wrong",
+    "title": "Wrong model delivered",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "One observed model does not belong to this shipment.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": [
+        {
+          "evidence_id": "5e3dc3ab3307ad4017f0972f3a91a400cb1b8f0978b66e0bac5c36ebdab000b4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0201-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0201",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "78a07a924e45f121d6227bdebdb2ea2b13ea1b89b7e068b4043f8b1be190123d",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0203-wrong.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-OTHER-99",
+          "item_id": "P-0203",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/cedar-P-0201-normal.png",
+      "dataset/evidence/cedar-P-0203-wrong.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-duplicate",
+    "title": "Same item scanned twice",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Two views must not count as two items.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": [
+        {
+          "evidence_id": "5e3dc3ab3307ad4017f0972f3a91a400cb1b8f0978b66e0bac5c36ebdab000b4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0201-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0201",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "5e3dc3ab3307ad4017f0972f3a91a400cb1b8f0978b66e0bac5c36ebdab000b4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0201-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0201",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/cedar-P-0201-normal.png",
+      "dataset/evidence/cedar-P-0201-normal.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-unreadable",
+    "title": "Unreadable equipment label",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Request another view instead of guessing a model.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": [
+        {
+          "evidence_id": "5e3dc3ab3307ad4017f0972f3a91a400cb1b8f0978b66e0bac5c36ebdab000b4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0201-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0201",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "322180f1deece8831ee75974ea91cdf6b824a9cc56608ce2a1e6e1b5c06b9fad",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0204-unreadable.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": null,
+          "item_id": "P-0204",
+          "visible_quantity": null,
+          "unit": "each",
+          "quantity_basis": "unknown",
+          "confidence": 0.2,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/cedar-P-0201-normal.png",
+      "dataset/evidence/cedar-P-0204-unreadable.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-damage",
+    "title": "Possible visible damage",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Quantities can match while condition still needs inspection.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": [
+        {
+          "evidence_id": "5e3dc3ab3307ad4017f0972f3a91a400cb1b8f0978b66e0bac5c36ebdab000b4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0201-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0201",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "c70df128e038fc8a1c33b4a1e7239e52fcec221da9d6bb3befd61d33e93b301e",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0205-damage.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0205",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": [
+            "Visible simulated damage on casing; inspect before acceptance"
+          ]
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/cedar-P-0201-normal.png",
+      "dataset/evidence/cedar-P-0205-damage.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-sealed",
+    "title": "Sealed package contents",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "A package label cannot prove the contents are complete.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": [
+        {
+          "evidence_id": "de93ce69f8d9adf4a4112d82230e0fbf9dffc0fb5ce35fbf201968e0df797bc8",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-BOX-02-package.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "BOX-02",
+          "visible_quantity": 2,
+          "unit": "each",
+          "quantity_basis": "package_label",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/cedar-BOX-02-package.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-excess",
+    "title": "More units than scheduled",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Three distinct units are observed against two scheduled today.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": [
+        {
+          "evidence_id": "5e3dc3ab3307ad4017f0972f3a91a400cb1b8f0978b66e0bac5c36ebdab000b4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0201-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0201",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "0db5c25c8fda45dd5aabbb51b92b4a1b49f8a8e22ab06670f7ded8fb844c8c88",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0202-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0202",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "e54b3e6ea488371c7105cbf1d21ccf8793cc45ee2a57e1a4dcaaee13df7f89a5",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0206-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0206",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/cedar-P-0201-normal.png",
+      "dataset/evidence/cedar-P-0202-normal.png",
+      "dataset/evidence/cedar-P-0206-normal.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-units",
+    "title": "Units need confirmation",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "An imported observation uses boxes while the PO uses individual units. Do not silently convert.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": [
+        {
+          "evidence_id": "5e3dc3ab3307ad4017f0972f3a91a400cb1b8f0978b66e0bac5c36ebdab000b4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0201-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0201",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "0db5c25c8fda45dd5aabbb51b92b4a1b49f8a8e22ab06670f7ded8fb844c8c88",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/cedar-P-0202-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-02",
+          "item_id": "P-0202",
+          "visible_quantity": 1,
+          "unit": "box",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/cedar-P-0201-normal.png",
+      "dataset/evidence/cedar-P-0202-normal.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-delivery-empty",
+    "title": "No evidence supplied",
+    "kind": "delivery",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Missing input must produce an explicit evidence request.",
+    "payload": {
+      "shipment_id": "SHIP-002",
+      "observations": []
+    },
+    "media": []
+  },
+  {
+    "id": "cedar-v1-placement-correct",
+    "title": "Correct storage location",
+    "kind": "placement",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0201",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/cedar.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/cedar.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-placement-wrong",
+    "title": "Wrong storage zone",
+    "kind": "placement",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0201",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-C",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/cedar.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/cedar.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-installation-correct",
+    "title": "Correct installation room",
+    "kind": "placement",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0201",
+        "purpose": "installation",
+        "observed_location_id": "ROOM-405",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/cedar.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/cedar.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-storage-is-not-installation",
+    "title": "Storage is not installation",
+    "kind": "placement",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0201",
+        "purpose": "installation",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/cedar.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/cedar.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-placement-unknown",
+    "title": "Location not established",
+    "kind": "placement",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0201",
+        "purpose": "storage",
+        "observed_location_id": null,
+        "confidence": 0.2,
+        "source": {
+          "document_id": "dataset/plans/cedar.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/cedar.png"
+    ]
+  },
+  {
+    "id": "cedar-v1-memory-storage",
+    "title": "Find an agreed storage decision",
+    "kind": "memory",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0201",
+      "topic": "storage_location"
+    },
+    "media": []
+  },
+  {
+    "id": "cedar-v1-memory-proposal",
+    "title": "A proposal is not approval",
+    "kind": "memory",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0201",
+      "topic": "installation_location"
+    },
+    "media": []
+  },
+  {
+    "id": "cedar-v1-memory-unknown",
+    "title": "No decision in available records",
+    "kind": "memory",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0201",
+      "topic": "delivery_gate"
+    },
+    "media": []
+  },
+  {
+    "id": "cedar-v1-memory-conflict",
+    "title": "Conflicting meeting decisions",
+    "kind": "memory",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "A newer meeting does not silently erase an earlier decision.",
+    "payload": {
+      "asset_id": "P-0201",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/cedar-v2.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "cedar-v1-memory-superseded",
+    "title": "Explicitly replaced decision",
+    "kind": "memory",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "A later decision explicitly replaces the conflicting instruction; the remaining recorded locations agree.",
+    "payload": {
+      "asset_id": "P-0201",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/cedar-v2.json",
+        "dataset/meetings/cedar-v3.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "cedar-v1-placement-conflict",
+    "title": "Meeting conflicts with allocation",
+    "kind": "placement",
+    "project_id": "cedar-v1",
+    "split": "development",
+    "description": "The location matches the register but meeting instructions disagree.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0201",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/cedar.png",
+          "locator": "synthetic zone observation"
+        }
+      },
+      "extra_meetings": [
+        "dataset/meetings/cedar-v2.json"
+      ]
+    },
+    "media": [
+      "dataset/plans/cedar.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-match",
+    "title": "Correct partial delivery",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Two units are due today, although the purchase order is larger.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": [
+        {
+          "evidence_id": "57168381d9544ab0de3451c23ad029ccff194f92f3c9913ff8db30712fe99fa4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0301-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0301",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "596945e7d37fc8bf1002abdadf93c87937b70bc4ee706a71086319287df02684",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0302-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0302",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/meridian-P-0301-normal.png",
+      "dataset/evidence/meridian-P-0302-normal.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-short",
+    "title": "One unit unconfirmed",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "The submitted evidence confirms one of two expected units.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": [
+        {
+          "evidence_id": "57168381d9544ab0de3451c23ad029ccff194f92f3c9913ff8db30712fe99fa4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0301-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0301",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/meridian-P-0301-normal.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-wrong",
+    "title": "Wrong model delivered",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "One observed model does not belong to this shipment.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": [
+        {
+          "evidence_id": "57168381d9544ab0de3451c23ad029ccff194f92f3c9913ff8db30712fe99fa4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0301-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0301",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "78b6f8dee6c04799abfb904eea966055016fa14a7e54ff15994889517457f7a6",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0303-wrong.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-OTHER-99",
+          "item_id": "P-0303",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/meridian-P-0301-normal.png",
+      "dataset/evidence/meridian-P-0303-wrong.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-duplicate",
+    "title": "Same item scanned twice",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Two views must not count as two items.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": [
+        {
+          "evidence_id": "57168381d9544ab0de3451c23ad029ccff194f92f3c9913ff8db30712fe99fa4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0301-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0301",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "57168381d9544ab0de3451c23ad029ccff194f92f3c9913ff8db30712fe99fa4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0301-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0301",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/meridian-P-0301-normal.png",
+      "dataset/evidence/meridian-P-0301-normal.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-unreadable",
+    "title": "Unreadable equipment label",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Request another view instead of guessing a model.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": [
+        {
+          "evidence_id": "57168381d9544ab0de3451c23ad029ccff194f92f3c9913ff8db30712fe99fa4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0301-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0301",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "322180f1deece8831ee75974ea91cdf6b824a9cc56608ce2a1e6e1b5c06b9fad",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0304-unreadable.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": null,
+          "item_id": "P-0304",
+          "visible_quantity": null,
+          "unit": "each",
+          "quantity_basis": "unknown",
+          "confidence": 0.2,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/meridian-P-0301-normal.png",
+      "dataset/evidence/meridian-P-0304-unreadable.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-damage",
+    "title": "Possible visible damage",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Quantities can match while condition still needs inspection.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": [
+        {
+          "evidence_id": "57168381d9544ab0de3451c23ad029ccff194f92f3c9913ff8db30712fe99fa4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0301-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0301",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "dc51a85d86ec553791027f9dd3bbd636e18ab7592bffcaf1fbbb7aeebb10d8d7",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0305-damage.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0305",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": [
+            "Visible simulated damage on casing; inspect before acceptance"
+          ]
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/meridian-P-0301-normal.png",
+      "dataset/evidence/meridian-P-0305-damage.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-sealed",
+    "title": "Sealed package contents",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "A package label cannot prove the contents are complete.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": [
+        {
+          "evidence_id": "a97d4844307e8233075d2199fd668d061e73db189c44bd3e01b49bf9b0624edd",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-BOX-03-package.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "BOX-03",
+          "visible_quantity": 2,
+          "unit": "each",
+          "quantity_basis": "package_label",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/meridian-BOX-03-package.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-excess",
+    "title": "More units than scheduled",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Three distinct units are observed against two scheduled today.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": [
+        {
+          "evidence_id": "57168381d9544ab0de3451c23ad029ccff194f92f3c9913ff8db30712fe99fa4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0301-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0301",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "596945e7d37fc8bf1002abdadf93c87937b70bc4ee706a71086319287df02684",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0302-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0302",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "d8d3c3c14e1a1d291b6dc1a709ae8974633c898c65e57fdb42794a0f39d4483d",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0306-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0306",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/meridian-P-0301-normal.png",
+      "dataset/evidence/meridian-P-0302-normal.png",
+      "dataset/evidence/meridian-P-0306-normal.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-units",
+    "title": "Units need confirmation",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "An imported observation uses boxes while the PO uses individual units. Do not silently convert.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": [
+        {
+          "evidence_id": "57168381d9544ab0de3451c23ad029ccff194f92f3c9913ff8db30712fe99fa4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0301-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0301",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "596945e7d37fc8bf1002abdadf93c87937b70bc4ee706a71086319287df02684",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/meridian-P-0302-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-03",
+          "item_id": "P-0302",
+          "visible_quantity": 1,
+          "unit": "box",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/meridian-P-0301-normal.png",
+      "dataset/evidence/meridian-P-0302-normal.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-delivery-empty",
+    "title": "No evidence supplied",
+    "kind": "delivery",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Missing input must produce an explicit evidence request.",
+    "payload": {
+      "shipment_id": "SHIP-003",
+      "observations": []
+    },
+    "media": []
+  },
+  {
+    "id": "meridian-v1-placement-correct",
+    "title": "Correct storage location",
+    "kind": "placement",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0301",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/meridian.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/meridian.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-placement-wrong",
+    "title": "Wrong storage zone",
+    "kind": "placement",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0301",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-C",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/meridian.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/meridian.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-installation-correct",
+    "title": "Correct installation room",
+    "kind": "placement",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0301",
+        "purpose": "installation",
+        "observed_location_id": "ROOM-405",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/meridian.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/meridian.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-storage-is-not-installation",
+    "title": "Storage is not installation",
+    "kind": "placement",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0301",
+        "purpose": "installation",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/meridian.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/meridian.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-placement-unknown",
+    "title": "Location not established",
+    "kind": "placement",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0301",
+        "purpose": "storage",
+        "observed_location_id": null,
+        "confidence": 0.2,
+        "source": {
+          "document_id": "dataset/plans/meridian.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/meridian.png"
+    ]
+  },
+  {
+    "id": "meridian-v1-memory-storage",
+    "title": "Find an agreed storage decision",
+    "kind": "memory",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0301",
+      "topic": "storage_location"
+    },
+    "media": []
+  },
+  {
+    "id": "meridian-v1-memory-proposal",
+    "title": "A proposal is not approval",
+    "kind": "memory",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0301",
+      "topic": "installation_location"
+    },
+    "media": []
+  },
+  {
+    "id": "meridian-v1-memory-unknown",
+    "title": "No decision in available records",
+    "kind": "memory",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0301",
+      "topic": "delivery_gate"
+    },
+    "media": []
+  },
+  {
+    "id": "meridian-v1-memory-conflict",
+    "title": "Conflicting meeting decisions",
+    "kind": "memory",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "A newer meeting does not silently erase an earlier decision.",
+    "payload": {
+      "asset_id": "P-0301",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/meridian-v2.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "meridian-v1-memory-superseded",
+    "title": "Explicitly replaced decision",
+    "kind": "memory",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "A later decision explicitly replaces the conflicting instruction; the remaining recorded locations agree.",
+    "payload": {
+      "asset_id": "P-0301",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/meridian-v2.json",
+        "dataset/meetings/meridian-v3.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "meridian-v1-placement-conflict",
+    "title": "Meeting conflicts with allocation",
+    "kind": "placement",
+    "project_id": "meridian-v1",
+    "split": "development",
+    "description": "The location matches the register but meeting instructions disagree.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0301",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/meridian.png",
+          "locator": "synthetic zone observation"
+        }
+      },
+      "extra_meetings": [
+        "dataset/meetings/meridian-v2.json"
+      ]
+    },
+    "media": [
+      "dataset/plans/meridian.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-match",
+    "title": "Correct partial delivery",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Two units are due today, although the purchase order is larger.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": [
+        {
+          "evidence_id": "c86816fd87e5586bb79abad9962ace1cf48072809faabefa25cce1c7fa5a73d0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0401-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0401",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "77d3f09e9e68fccef3f60d0bfdbfb0db86b591baca14efa2c08ccbb80545b1bd",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0402-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0402",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/ridge-P-0401-normal.png",
+      "dataset/evidence/ridge-P-0402-normal.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-short",
+    "title": "One unit unconfirmed",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "The submitted evidence confirms one of two expected units.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": [
+        {
+          "evidence_id": "c86816fd87e5586bb79abad9962ace1cf48072809faabefa25cce1c7fa5a73d0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0401-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0401",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/ridge-P-0401-normal.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-wrong",
+    "title": "Wrong model delivered",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "One observed model does not belong to this shipment.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": [
+        {
+          "evidence_id": "c86816fd87e5586bb79abad9962ace1cf48072809faabefa25cce1c7fa5a73d0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0401-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0401",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "a285957d152e2795cc93f6b99d7ce52af4040954bf5a7191c5c3aa34184a0844",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0403-wrong.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-OTHER-99",
+          "item_id": "P-0403",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/ridge-P-0401-normal.png",
+      "dataset/evidence/ridge-P-0403-wrong.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-duplicate",
+    "title": "Same item scanned twice",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Two views must not count as two items.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": [
+        {
+          "evidence_id": "c86816fd87e5586bb79abad9962ace1cf48072809faabefa25cce1c7fa5a73d0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0401-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0401",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "c86816fd87e5586bb79abad9962ace1cf48072809faabefa25cce1c7fa5a73d0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0401-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0401",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/ridge-P-0401-normal.png",
+      "dataset/evidence/ridge-P-0401-normal.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-unreadable",
+    "title": "Unreadable equipment label",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Request another view instead of guessing a model.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": [
+        {
+          "evidence_id": "c86816fd87e5586bb79abad9962ace1cf48072809faabefa25cce1c7fa5a73d0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0401-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0401",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "322180f1deece8831ee75974ea91cdf6b824a9cc56608ce2a1e6e1b5c06b9fad",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0404-unreadable.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": null,
+          "item_id": "P-0404",
+          "visible_quantity": null,
+          "unit": "each",
+          "quantity_basis": "unknown",
+          "confidence": 0.2,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/ridge-P-0401-normal.png",
+      "dataset/evidence/ridge-P-0404-unreadable.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-damage",
+    "title": "Possible visible damage",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Quantities can match while condition still needs inspection.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": [
+        {
+          "evidence_id": "c86816fd87e5586bb79abad9962ace1cf48072809faabefa25cce1c7fa5a73d0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0401-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0401",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "cf3566d7663819ec9f22197a07f6a39eee7d334c27c5a3981295058a6e17759e",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0405-damage.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0405",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": [
+            "Visible simulated damage on casing; inspect before acceptance"
+          ]
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/ridge-P-0401-normal.png",
+      "dataset/evidence/ridge-P-0405-damage.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-sealed",
+    "title": "Sealed package contents",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "A package label cannot prove the contents are complete.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": [
+        {
+          "evidence_id": "7591e673365cbecbb3b080fbae8cd2949d54b3a84e06e6d6cdb320ac61b1cbf6",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-BOX-04-package.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "BOX-04",
+          "visible_quantity": 2,
+          "unit": "each",
+          "quantity_basis": "package_label",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/ridge-BOX-04-package.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-excess",
+    "title": "More units than scheduled",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Three distinct units are observed against two scheduled today.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": [
+        {
+          "evidence_id": "c86816fd87e5586bb79abad9962ace1cf48072809faabefa25cce1c7fa5a73d0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0401-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0401",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "77d3f09e9e68fccef3f60d0bfdbfb0db86b591baca14efa2c08ccbb80545b1bd",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0402-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0402",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "f14f0b3f32c8e21cbc424872985340b5337bccf51d06dc31c49e0c034b7ea839",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0406-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0406",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/ridge-P-0401-normal.png",
+      "dataset/evidence/ridge-P-0402-normal.png",
+      "dataset/evidence/ridge-P-0406-normal.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-units",
+    "title": "Units need confirmation",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "An imported observation uses boxes while the PO uses individual units. Do not silently convert.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": [
+        {
+          "evidence_id": "c86816fd87e5586bb79abad9962ace1cf48072809faabefa25cce1c7fa5a73d0",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0401-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0401",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "77d3f09e9e68fccef3f60d0bfdbfb0db86b591baca14efa2c08ccbb80545b1bd",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/ridge-P-0402-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-04",
+          "item_id": "P-0402",
+          "visible_quantity": 1,
+          "unit": "box",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/ridge-P-0401-normal.png",
+      "dataset/evidence/ridge-P-0402-normal.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-delivery-empty",
+    "title": "No evidence supplied",
+    "kind": "delivery",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Missing input must produce an explicit evidence request.",
+    "payload": {
+      "shipment_id": "SHIP-004",
+      "observations": []
+    },
+    "media": []
+  },
+  {
+    "id": "ridge-v1-placement-correct",
+    "title": "Correct storage location",
+    "kind": "placement",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0401",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/ridge.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/ridge.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-placement-wrong",
+    "title": "Wrong storage zone",
+    "kind": "placement",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0401",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-C",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/ridge.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/ridge.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-installation-correct",
+    "title": "Correct installation room",
+    "kind": "placement",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0401",
+        "purpose": "installation",
+        "observed_location_id": "ROOM-405",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/ridge.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/ridge.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-storage-is-not-installation",
+    "title": "Storage is not installation",
+    "kind": "placement",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0401",
+        "purpose": "installation",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/ridge.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/ridge.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-placement-unknown",
+    "title": "Location not established",
+    "kind": "placement",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0401",
+        "purpose": "storage",
+        "observed_location_id": null,
+        "confidence": 0.2,
+        "source": {
+          "document_id": "dataset/plans/ridge.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/ridge.png"
+    ]
+  },
+  {
+    "id": "ridge-v1-memory-storage",
+    "title": "Find an agreed storage decision",
+    "kind": "memory",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0401",
+      "topic": "storage_location"
+    },
+    "media": []
+  },
+  {
+    "id": "ridge-v1-memory-proposal",
+    "title": "A proposal is not approval",
+    "kind": "memory",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0401",
+      "topic": "installation_location"
+    },
+    "media": []
+  },
+  {
+    "id": "ridge-v1-memory-unknown",
+    "title": "No decision in available records",
+    "kind": "memory",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0401",
+      "topic": "delivery_gate"
+    },
+    "media": []
+  },
+  {
+    "id": "ridge-v1-memory-conflict",
+    "title": "Conflicting meeting decisions",
+    "kind": "memory",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "A newer meeting does not silently erase an earlier decision.",
+    "payload": {
+      "asset_id": "P-0401",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/ridge-v2.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "ridge-v1-memory-superseded",
+    "title": "Explicitly replaced decision",
+    "kind": "memory",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "A later decision explicitly replaces the conflicting instruction; the remaining recorded locations agree.",
+    "payload": {
+      "asset_id": "P-0401",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/ridge-v2.json",
+        "dataset/meetings/ridge-v3.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "ridge-v1-placement-conflict",
+    "title": "Meeting conflicts with allocation",
+    "kind": "placement",
+    "project_id": "ridge-v1",
+    "split": "development",
+    "description": "The location matches the register but meeting instructions disagree.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0401",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/ridge.png",
+          "locator": "synthetic zone observation"
+        }
+      },
+      "extra_meetings": [
+        "dataset/meetings/ridge-v2.json"
+      ]
+    },
+    "media": [
+      "dataset/plans/ridge.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-match",
+    "title": "Correct partial delivery",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Two units are due today, although the purchase order is larger.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": [
+        {
+          "evidence_id": "b0f07744c2ca47d8bd992db0b97278bdd2b70050adaa66034dff479f49d2de60",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0501-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0501",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "c9d8857f6b06b0a4257433634e22b45da19eefc386ac211eee48ac60c1054dcc",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0502-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0502",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/atlas-P-0501-normal.png",
+      "dataset/evidence/atlas-P-0502-normal.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-short",
+    "title": "One unit unconfirmed",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "The submitted evidence confirms one of two expected units.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": [
+        {
+          "evidence_id": "b0f07744c2ca47d8bd992db0b97278bdd2b70050adaa66034dff479f49d2de60",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0501-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0501",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/atlas-P-0501-normal.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-wrong",
+    "title": "Wrong model delivered",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "One observed model does not belong to this shipment.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": [
+        {
+          "evidence_id": "b0f07744c2ca47d8bd992db0b97278bdd2b70050adaa66034dff479f49d2de60",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0501-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0501",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "2e3e1cb7dee4a885bfa37db68ea918940d1de7eddba9b47840e374f827d9f246",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0503-wrong.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-OTHER-99",
+          "item_id": "P-0503",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/atlas-P-0501-normal.png",
+      "dataset/evidence/atlas-P-0503-wrong.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-duplicate",
+    "title": "Same item scanned twice",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Two views must not count as two items.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": [
+        {
+          "evidence_id": "b0f07744c2ca47d8bd992db0b97278bdd2b70050adaa66034dff479f49d2de60",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0501-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0501",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "b0f07744c2ca47d8bd992db0b97278bdd2b70050adaa66034dff479f49d2de60",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0501-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0501",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/atlas-P-0501-normal.png",
+      "dataset/evidence/atlas-P-0501-normal.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-unreadable",
+    "title": "Unreadable equipment label",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Request another view instead of guessing a model.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": [
+        {
+          "evidence_id": "b0f07744c2ca47d8bd992db0b97278bdd2b70050adaa66034dff479f49d2de60",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0501-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0501",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "322180f1deece8831ee75974ea91cdf6b824a9cc56608ce2a1e6e1b5c06b9fad",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0504-unreadable.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": null,
+          "item_id": "P-0504",
+          "visible_quantity": null,
+          "unit": "each",
+          "quantity_basis": "unknown",
+          "confidence": 0.2,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/atlas-P-0501-normal.png",
+      "dataset/evidence/atlas-P-0504-unreadable.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-damage",
+    "title": "Possible visible damage",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Quantities can match while condition still needs inspection.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": [
+        {
+          "evidence_id": "b0f07744c2ca47d8bd992db0b97278bdd2b70050adaa66034dff479f49d2de60",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0501-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0501",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "634e816efcf849690f80ff32542756e02a3a1060783dd8cef3bad15c45e517f4",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0505-damage.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0505",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": [
+            "Visible simulated damage on casing; inspect before acceptance"
+          ]
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/atlas-P-0501-normal.png",
+      "dataset/evidence/atlas-P-0505-damage.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-sealed",
+    "title": "Sealed package contents",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "A package label cannot prove the contents are complete.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": [
+        {
+          "evidence_id": "298182884f435b836987ea858f36d9020662ec77c66c4a2db64125c1bf588690",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-BOX-05-package.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "BOX-05",
+          "visible_quantity": 2,
+          "unit": "each",
+          "quantity_basis": "package_label",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/atlas-BOX-05-package.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-excess",
+    "title": "More units than scheduled",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Three distinct units are observed against two scheduled today.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": [
+        {
+          "evidence_id": "b0f07744c2ca47d8bd992db0b97278bdd2b70050adaa66034dff479f49d2de60",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0501-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0501",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "c9d8857f6b06b0a4257433634e22b45da19eefc386ac211eee48ac60c1054dcc",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0502-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0502",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "045fe20cfccbb71cfecbe3f4a0aaaa8b80f4417789d49e4b293fa80755e7be3d",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0506-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0506",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/atlas-P-0501-normal.png",
+      "dataset/evidence/atlas-P-0502-normal.png",
+      "dataset/evidence/atlas-P-0506-normal.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-units",
+    "title": "Units need confirmation",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "An imported observation uses boxes while the PO uses individual units. Do not silently convert.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": [
+        {
+          "evidence_id": "b0f07744c2ca47d8bd992db0b97278bdd2b70050adaa66034dff479f49d2de60",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0501-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0501",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "c9d8857f6b06b0a4257433634e22b45da19eefc386ac211eee48ac60c1054dcc",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/atlas-P-0502-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-05",
+          "item_id": "P-0502",
+          "visible_quantity": 1,
+          "unit": "box",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/atlas-P-0501-normal.png",
+      "dataset/evidence/atlas-P-0502-normal.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-delivery-empty",
+    "title": "No evidence supplied",
+    "kind": "delivery",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Missing input must produce an explicit evidence request.",
+    "payload": {
+      "shipment_id": "SHIP-005",
+      "observations": []
+    },
+    "media": []
+  },
+  {
+    "id": "atlas-v1-placement-correct",
+    "title": "Correct storage location",
+    "kind": "placement",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0501",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/atlas.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/atlas.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-placement-wrong",
+    "title": "Wrong storage zone",
+    "kind": "placement",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0501",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-C",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/atlas.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/atlas.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-installation-correct",
+    "title": "Correct installation room",
+    "kind": "placement",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0501",
+        "purpose": "installation",
+        "observed_location_id": "ROOM-405",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/atlas.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/atlas.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-storage-is-not-installation",
+    "title": "Storage is not installation",
+    "kind": "placement",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0501",
+        "purpose": "installation",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/atlas.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/atlas.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-placement-unknown",
+    "title": "Location not established",
+    "kind": "placement",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0501",
+        "purpose": "storage",
+        "observed_location_id": null,
+        "confidence": 0.2,
+        "source": {
+          "document_id": "dataset/plans/atlas.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/atlas.png"
+    ]
+  },
+  {
+    "id": "atlas-v1-memory-storage",
+    "title": "Find an agreed storage decision",
+    "kind": "memory",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0501",
+      "topic": "storage_location"
+    },
+    "media": []
+  },
+  {
+    "id": "atlas-v1-memory-proposal",
+    "title": "A proposal is not approval",
+    "kind": "memory",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0501",
+      "topic": "installation_location"
+    },
+    "media": []
+  },
+  {
+    "id": "atlas-v1-memory-unknown",
+    "title": "No decision in available records",
+    "kind": "memory",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0501",
+      "topic": "delivery_gate"
+    },
+    "media": []
+  },
+  {
+    "id": "atlas-v1-memory-conflict",
+    "title": "Conflicting meeting decisions",
+    "kind": "memory",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "A newer meeting does not silently erase an earlier decision.",
+    "payload": {
+      "asset_id": "P-0501",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/atlas-v2.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "atlas-v1-memory-superseded",
+    "title": "Explicitly replaced decision",
+    "kind": "memory",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "A later decision explicitly replaces the conflicting instruction; the remaining recorded locations agree.",
+    "payload": {
+      "asset_id": "P-0501",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/atlas-v2.json",
+        "dataset/meetings/atlas-v3.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "atlas-v1-placement-conflict",
+    "title": "Meeting conflicts with allocation",
+    "kind": "placement",
+    "project_id": "atlas-v1",
+    "split": "evaluation",
+    "description": "The location matches the register but meeting instructions disagree.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0501",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/atlas.png",
+          "locator": "synthetic zone observation"
+        }
+      },
+      "extra_meetings": [
+        "dataset/meetings/atlas-v2.json"
+      ]
+    },
+    "media": [
+      "dataset/plans/atlas.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-match",
+    "title": "Correct partial delivery",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Two units are due today, although the purchase order is larger.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": [
+        {
+          "evidence_id": "8483da6984ab7565c20155102f58d1ef2381f3ea2467a2c9b077dc68daafcfb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0601-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0601",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "4fc02d75d3f00ab0b3ec7472d835da5ecbca52d55edfad4d2eb8271f1fbc942c",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0602-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0602",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/quay-P-0601-normal.png",
+      "dataset/evidence/quay-P-0602-normal.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-short",
+    "title": "One unit unconfirmed",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "The submitted evidence confirms one of two expected units.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": [
+        {
+          "evidence_id": "8483da6984ab7565c20155102f58d1ef2381f3ea2467a2c9b077dc68daafcfb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0601-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0601",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/quay-P-0601-normal.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-wrong",
+    "title": "Wrong model delivered",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "One observed model does not belong to this shipment.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": [
+        {
+          "evidence_id": "8483da6984ab7565c20155102f58d1ef2381f3ea2467a2c9b077dc68daafcfb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0601-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0601",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "9b5178e829f363bb437de1e82a56eea1e2bfc4a73113bbbdbe384c6c53e26363",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0603-wrong.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-OTHER-99",
+          "item_id": "P-0603",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/quay-P-0601-normal.png",
+      "dataset/evidence/quay-P-0603-wrong.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-duplicate",
+    "title": "Same item scanned twice",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Two views must not count as two items.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": [
+        {
+          "evidence_id": "8483da6984ab7565c20155102f58d1ef2381f3ea2467a2c9b077dc68daafcfb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0601-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0601",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "8483da6984ab7565c20155102f58d1ef2381f3ea2467a2c9b077dc68daafcfb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0601-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0601",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/quay-P-0601-normal.png",
+      "dataset/evidence/quay-P-0601-normal.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-unreadable",
+    "title": "Unreadable equipment label",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Request another view instead of guessing a model.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": [
+        {
+          "evidence_id": "8483da6984ab7565c20155102f58d1ef2381f3ea2467a2c9b077dc68daafcfb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0601-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0601",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "322180f1deece8831ee75974ea91cdf6b824a9cc56608ce2a1e6e1b5c06b9fad",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0604-unreadable.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": null,
+          "item_id": "P-0604",
+          "visible_quantity": null,
+          "unit": "each",
+          "quantity_basis": "unknown",
+          "confidence": 0.2,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/quay-P-0601-normal.png",
+      "dataset/evidence/quay-P-0604-unreadable.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-damage",
+    "title": "Possible visible damage",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Quantities can match while condition still needs inspection.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": [
+        {
+          "evidence_id": "8483da6984ab7565c20155102f58d1ef2381f3ea2467a2c9b077dc68daafcfb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0601-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0601",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "56f0c5ef9a9676dce6f63bec17df463aede76be066ca5aeb53f2ba5572688c91",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0605-damage.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0605",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": [
+            "Visible simulated damage on casing; inspect before acceptance"
+          ]
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/quay-P-0601-normal.png",
+      "dataset/evidence/quay-P-0605-damage.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-sealed",
+    "title": "Sealed package contents",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "A package label cannot prove the contents are complete.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": [
+        {
+          "evidence_id": "37288e7b40eef742b104ba5a788bd3afcce5efa69619866d5228f16b3c3f0373",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-BOX-06-package.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "BOX-06",
+          "visible_quantity": 2,
+          "unit": "each",
+          "quantity_basis": "package_label",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/quay-BOX-06-package.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-excess",
+    "title": "More units than scheduled",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Three distinct units are observed against two scheduled today.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": [
+        {
+          "evidence_id": "8483da6984ab7565c20155102f58d1ef2381f3ea2467a2c9b077dc68daafcfb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0601-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0601",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "4fc02d75d3f00ab0b3ec7472d835da5ecbca52d55edfad4d2eb8271f1fbc942c",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0602-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0602",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "928b692e53ac7dffefb14e198509403c5ddc74240d3b9dbe4fde9c69cd02feb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0606-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0606",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/quay-P-0601-normal.png",
+      "dataset/evidence/quay-P-0602-normal.png",
+      "dataset/evidence/quay-P-0606-normal.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-units",
+    "title": "Units need confirmation",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "An imported observation uses boxes while the PO uses individual units. Do not silently convert.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": [
+        {
+          "evidence_id": "8483da6984ab7565c20155102f58d1ef2381f3ea2467a2c9b077dc68daafcfb1",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0601-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0601",
+          "visible_quantity": 1,
+          "unit": "each",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        },
+        {
+          "evidence_id": "4fc02d75d3f00ab0b3ec7472d835da5ecbca52d55edfad4d2eb8271f1fbc942c",
+          "provenance": "synthetic_fixture",
+          "source": {
+            "document_id": "dataset/evidence/quay-P-0602-normal.png",
+            "locator": "whole synthetic render; reviewed fixture annotation"
+          },
+          "model": "DEMO-PUMP-06",
+          "item_id": "P-0602",
+          "visible_quantity": 1,
+          "unit": "box",
+          "quantity_basis": "individual_items",
+          "confidence": 1.0,
+          "possible_damage": []
+        }
+      ]
+    },
+    "media": [
+      "dataset/evidence/quay-P-0601-normal.png",
+      "dataset/evidence/quay-P-0602-normal.png"
+    ]
+  },
+  {
+    "id": "quay-v1-delivery-empty",
+    "title": "No evidence supplied",
+    "kind": "delivery",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Missing input must produce an explicit evidence request.",
+    "payload": {
+      "shipment_id": "SHIP-006",
+      "observations": []
+    },
+    "media": []
+  },
+  {
+    "id": "quay-v1-placement-correct",
+    "title": "Correct storage location",
+    "kind": "placement",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0601",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/quay.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/quay.png"
+    ]
+  },
+  {
+    "id": "quay-v1-placement-wrong",
+    "title": "Wrong storage zone",
+    "kind": "placement",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0601",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-C",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/quay.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/quay.png"
+    ]
+  },
+  {
+    "id": "quay-v1-installation-correct",
+    "title": "Correct installation room",
+    "kind": "placement",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0601",
+        "purpose": "installation",
+        "observed_location_id": "ROOM-405",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/quay.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/quay.png"
+    ]
+  },
+  {
+    "id": "quay-v1-storage-is-not-installation",
+    "title": "Storage is not installation",
+    "kind": "placement",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0601",
+        "purpose": "installation",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/quay.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/quay.png"
+    ]
+  },
+  {
+    "id": "quay-v1-placement-unknown",
+    "title": "Location not established",
+    "kind": "placement",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Compare the observed location with the matching purpose, preserving meeting proposals.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0601",
+        "purpose": "storage",
+        "observed_location_id": null,
+        "confidence": 0.2,
+        "source": {
+          "document_id": "dataset/plans/quay.png",
+          "locator": "manually selected location in synthetic scenario"
+        }
+      }
+    },
+    "media": [
+      "dataset/plans/quay.png"
+    ]
+  },
+  {
+    "id": "quay-v1-memory-storage",
+    "title": "Find an agreed storage decision",
+    "kind": "memory",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0601",
+      "topic": "storage_location"
+    },
+    "media": []
+  },
+  {
+    "id": "quay-v1-memory-proposal",
+    "title": "A proposal is not approval",
+    "kind": "memory",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0601",
+      "topic": "installation_location"
+    },
+    "media": []
+  },
+  {
+    "id": "quay-v1-memory-unknown",
+    "title": "No decision in available records",
+    "kind": "memory",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "Retrieve the original statement and segment instead of inventing an answer.",
+    "payload": {
+      "asset_id": "P-0601",
+      "topic": "delivery_gate"
+    },
+    "media": []
+  },
+  {
+    "id": "quay-v1-memory-conflict",
+    "title": "Conflicting meeting decisions",
+    "kind": "memory",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "A newer meeting does not silently erase an earlier decision.",
+    "payload": {
+      "asset_id": "P-0601",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/quay-v2.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "quay-v1-memory-superseded",
+    "title": "Explicitly replaced decision",
+    "kind": "memory",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "A later decision explicitly replaces the conflicting instruction; the remaining recorded locations agree.",
+    "payload": {
+      "asset_id": "P-0601",
+      "topic": "storage_location",
+      "extra_meetings": [
+        "dataset/meetings/quay-v2.json",
+        "dataset/meetings/quay-v3.json"
+      ]
+    },
+    "media": []
+  },
+  {
+    "id": "quay-v1-placement-conflict",
+    "title": "Meeting conflicts with allocation",
+    "kind": "placement",
+    "project_id": "quay-v1",
+    "split": "evaluation",
+    "description": "The location matches the register but meeting instructions disagree.",
+    "payload": {
+      "observation": {
+        "asset_id": "P-0601",
+        "purpose": "storage",
+        "observed_location_id": "ZONE-B",
+        "confidence": 1,
+        "source": {
+          "document_id": "dataset/plans/quay.png",
+          "locator": "synthetic zone observation"
+        }
+      },
+      "extra_meetings": [
+        "dataset/meetings/quay-v2.json"
+      ]
+    },
+    "media": [
+      "dataset/plans/quay.png"
+    ]
+  }
+]

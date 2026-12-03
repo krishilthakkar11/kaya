@@ -1,0 +1,78 @@
+{
+  "synthetic": true,
+  "projects": [
+    {
+      "id": "home-lab-v1",
+      "name": "Home lab - original allocations",
+      "split": "home demo",
+      "record": "dataset/projects/home-lab-v1.json",
+      "documents": [
+        "dataset/documents/home-lab-v1-po.pdf",
+        "dataset/documents/home-lab-v1-delivery.pdf",
+        "dataset/documents/home-lab-v1-allocations.pdf"
+      ],
+      "site_plan": "dataset/plans/home-lab-v1.png"
+    },
+    {
+      "id": "home-lab-changed-v2",
+      "name": "Home lab - changed allocations",
+      "split": "home demo",
+      "record": "dataset/projects/home-lab-changed-v2.json",
+      "documents": [
+        "dataset/documents/home-lab-changed-v2-po.pdf",
+        "dataset/documents/home-lab-changed-v2-delivery.pdf",
+        "dataset/documents/home-lab-changed-v2-allocations.pdf"
+      ],
+      "site_plan": "dataset/plans/home-lab-changed-v2.png"
+    },
+    {
+      "id": "home-lab-conflict-v1",
+      "name": "Home lab - conflicting instruction",
+      "split": "home demo",
+      "record": "dataset/projects/home-lab-conflict-v1.json",
+      "documents": [
+        "dataset/documents/home-lab-conflict-v1-po.pdf",
+        "dataset/documents/home-lab-conflict-v1-delivery.pdf",
+        "dataset/documents/home-lab-conflict-v1-allocations.pdf"
+      ],
+      "site_plan": "dataset/plans/home-lab-conflict-v1.png"
+    },
+    {
+      "id": "home-lab-proposal-v1",
+      "name": "Home lab - suggestion only",
+      "split": "home demo",
+      "record": "dataset/projects/home-lab-proposal-v1.json",
+      "documents": [
+        "dataset/documents/home-lab-proposal-v1-po.pdf",
+        "dataset/documents/home-lab-proposal-v1-delivery.pdf",
+        "dataset/documents/home-lab-proposal-v1-allocations.pdf"
+      ],
+      "site_plan": "dataset/plans/home-lab-proposal-v1.png"
+    }
+  ],
+  "meetings": [
+    {
+      "id": "home-lab-conflict-v1-discussion",
+      "project_id": "home-lab-conflict-v1",
+      "name": "Home lab - conflicting discussion",
+      "record": "dataset/meetings/home-lab-conflict-v1-discussion.json",
+      "audio": null,
+      "media_type": "synthetic_text",
+      "default": true
+    },
+    {
+      "id": "home-lab-proposal-v1-discussion",
+      "project_id": "home-lab-proposal-v1",
+      "name": "Home lab - unapproved suggestion",
+      "record": "dataset/meetings/home-lab-proposal-v1-discussion.json",
+      "audio": null,
+      "media_type": "synthetic_text",
+      "default": true
+    }
+  ],
+  "kit": {
+    "guide_url": "/home-lab.html",
+    "labels": "dataset/documents/home-lab-printable-labels.pdf",
+    "project_id": "home-lab-v1"
+  }
+}

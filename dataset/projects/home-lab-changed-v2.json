@@ -1,0 +1,53 @@
+{
+  "project_id": "home-lab-changed-v2",
+  "sample_data": true,
+  "order_id": "DEMO-HOME-PO-001",
+  "order_lines": [
+    {
+      "line_id": "L1",
+      "model": "DEMO-PUMP",
+      "quantity": 2,
+      "unit": "each",
+      "previously_received": 0,
+      "source": {
+        "document_id": "dataset/projects/home-lab-changed-v2.json",
+        "locator": "/order_lines/0"
+      }
+    }
+  ],
+  "shipments": [
+    {
+      "shipment_id": "DEMO-HOME-SHIP-001",
+      "lines": [
+        {
+          "order_line_id": "L1",
+          "expected_quantity": 2,
+          "source": {
+            "document_id": "dataset/projects/home-lab-changed-v2.json",
+            "locator": "/shipments/0/lines/0"
+          }
+        }
+      ]
+    }
+  ],
+  "allocations": [
+    {
+      "asset_id": "UNIT-A",
+      "purpose": "installation",
+      "location_id": "ROOM-305",
+      "source": {
+        "document_id": "dataset/projects/home-lab-changed-v2.json",
+        "locator": "/allocations/0"
+      }
+    },
+    {
+      "asset_id": "UNIT-B",
+      "purpose": "installation",
+      "location_id": "ROOM-405",
+      "source": {
+        "document_id": "dataset/projects/home-lab-changed-v2.json",
+        "locator": "/allocations/1"
+      }
+    }
+  ]
+}

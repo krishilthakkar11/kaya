@@ -1,0 +1,444 @@
+[
+  {
+    "id": "H01",
+    "expected_status": "observed_match",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H01",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H01"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  },
+  {
+    "id": "H02",
+    "expected_status": "mismatch",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H02",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H02"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-305"
+    }
+  },
+  {
+    "id": "H03",
+    "expected_status": "observed_match",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H03",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H03"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-B",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-305"
+    }
+  },
+  {
+    "id": "H04",
+    "expected_status": "mismatch",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H04",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H04"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-B",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  },
+  {
+    "id": "H05",
+    "expected_status": "unknown",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H05",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H05"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": null,
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  },
+  {
+    "id": "H06",
+    "expected_status": "unknown",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H06",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H06"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": null
+    }
+  },
+  {
+    "id": "H07",
+    "expected_status": "unknown",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H07",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H07"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-X",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  },
+  {
+    "id": "H08",
+    "expected_status": "unknown",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H08",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H08"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": null,
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405",
+      "placement_identity_ambiguous": true
+    }
+  },
+  {
+    "id": "H09",
+    "expected_status": "unknown",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H09",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H09"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": null,
+      "placement_location_ambiguous": true
+    }
+  },
+  {
+    "id": "H10",
+    "expected_status": "unknown",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H10",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H10"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": null
+    }
+  },
+  {
+    "id": "H11",
+    "expected_status": "unknown",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H11",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H11"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": null,
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  },
+  {
+    "id": "H12",
+    "expected_status": "observed_match",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H12",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H12"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  },
+  {
+    "id": "H13",
+    "expected_status": "mismatch",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H13",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H13"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  },
+  {
+    "id": "H14",
+    "expected_status": "observed_match",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H14",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H14"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-305"
+    }
+  },
+  {
+    "id": "H15",
+    "expected_status": "conflict",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H15",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H15"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  },
+  {
+    "id": "H16",
+    "expected_status": "conflict",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H16",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H16"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-305"
+    }
+  },
+  {
+    "id": "H17",
+    "expected_status": "observed_match",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H17",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H17"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  },
+  {
+    "id": "H18",
+    "expected_status": "mismatch",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H18",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H18"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-305"
+    }
+  },
+  {
+    "id": "H19",
+    "expected_status": "observed_match",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H19",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H19"
+        },
+        "model": null,
+        "item_id": "UNIT-B",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-305"
+    }
+  },
+  {
+    "id": "H20",
+    "expected_status": "needs_review",
+    "reviewed_photo_fixture": {
+      "observation": {
+        "evidence_id": "H20",
+        "provenance": "synthetic_fixture",
+        "source": {
+          "document_id": "reviewed-home-fixture",
+          "locator": "H20"
+        },
+        "model": "DEMO-PUMP",
+        "item_id": "UNIT-A",
+        "visible_quantity": 1,
+        "unit": "each",
+        "quantity_basis": "individual_items",
+        "confidence": 1.0,
+        "possible_damage": []
+      },
+      "visible_location_id": "ROOM-405"
+    }
+  }
+]

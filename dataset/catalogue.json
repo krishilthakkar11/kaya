@@ -1,0 +1,32 @@
+[
+  {
+    "model": "DEMO-PUMP-01",
+    "description": "Synthetic pump test unit",
+    "unit": "each"
+  },
+  {
+    "model": "DEMO-PUMP-02",
+    "description": "Synthetic pump test unit",
+    "unit": "each"
+  },
+  {
+    "model": "DEMO-PUMP-03",
+    "description": "Synthetic pump test unit",
+    "unit": "each"
+  },
+  {
+    "model": "DEMO-PUMP-04",
+    "description": "Synthetic pump test unit",
+    "unit": "each"
+  },
+  {
+    "model": "DEMO-PUMP-05",
+    "description": "Synthetic pump test unit",
+    "unit": "each"
+  },
+  {
+    "model": "DEMO-PUMP-06",
+    "description": "Synthetic pump test unit",
+    "unit": "each"
+  }
+]

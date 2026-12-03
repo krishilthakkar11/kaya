@@ -1,0 +1,21 @@
+{
+  "meeting_id": "DEMO-MEETING-01",
+  "project_id": "sample-alpha-v1",
+  "occurred_at": "2026-12-01T09:00:00+05:30",
+  "synthetic": true,
+  "extraction_method": "manual_annotations",
+  "segments": [
+    {"segment_id": "S1", "start_seconds": 12, "end_seconds": 20,
+     "text": "For the mock project, the agreed storage location for P-02 is ZONE-C until installation."},
+    {"segment_id": "S2", "start_seconds": 25, "end_seconds": 34,
+     "text": "Perhaps we could install P-02 in ROOM-305. This is only a suggestion, not an agreed change."}
+  ],
+  "decisions": [
+    {"decision_id": "M1-D1", "asset_id": "P-02", "topic": "storage_location", "value": "ZONE-C",
+     "status": "recorded_decision", "segment_id": "S1", "supersedes": null,
+     "quote": "the agreed storage location for P-02 is ZONE-C until installation"},
+    {"decision_id": "M1-D2", "asset_id": "P-02", "topic": "installation_location", "value": "ROOM-305",
+     "status": "proposal", "segment_id": "S2", "supersedes": null,
+     "quote": "Perhaps we could install P-02 in ROOM-305"}
+  ]
+}

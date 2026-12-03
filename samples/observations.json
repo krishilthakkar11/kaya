@@ -1,0 +1,10 @@
+[
+  {"evidence_id": "fixture-view-01", "provenance": "synthetic_fixture",
+   "source": {"document_id": "samples/observations.json", "locator": "/0 (simulated observation, no photo)"},
+   "model": "DEMO-PUMP-A", "item_id": "P-02", "visible_quantity": 1, "unit": "each",
+   "quantity_basis": "individual_items", "confidence": 1.0, "possible_damage": []},
+  {"evidence_id": "fixture-view-02", "provenance": "synthetic_fixture",
+   "source": {"document_id": "samples/observations.json", "locator": "/1 (simulated observation, no photo)"},
+   "model": "DEMO-PUMP-A", "item_id": "P-03", "visible_quantity": 1, "unit": "each",
+   "quantity_basis": "individual_items", "confidence": 1.0, "possible_damage": []}
+]

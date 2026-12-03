@@ -1,0 +1,27 @@
+{
+  "meeting_id": "home-lab-proposal-v1-discussion",
+  "project_id": "home-lab-proposal-v1",
+  "occurred_at": "2026-12-02T10:00:00+05:30",
+  "synthetic": true,
+  "extraction_method": "manual_annotations",
+  "segments": [
+    {
+      "segment_id": "S1",
+      "start_seconds": 0,
+      "end_seconds": 8,
+      "text": "Could we install UNIT-A in ROOM-305? This is only a suggestion; no change has been agreed."
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "home-lab-proposal-v1-discussion-D1",
+      "asset_id": "UNIT-A",
+      "topic": "installation_location",
+      "value": "ROOM-305",
+      "status": "proposal",
+      "segment_id": "S1",
+      "quote": "Could we install UNIT-A in ROOM-305? This is only a suggestion; no change has been agreed.",
+      "supersedes": null
+    }
+  ]
+}

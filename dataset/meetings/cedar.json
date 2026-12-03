@@ -1,0 +1,55 @@
+{
+  "meeting_id": "DEMO-MTG-02",
+  "project_id": "cedar-v1",
+  "occurred_at": "2026-12-02T09:00:00+05:30",
+  "synthetic": true,
+  "extraction_method": "manual_annotations",
+  "segments": [
+    {
+      "segment_id": "S1",
+      "start_seconds": 0,
+      "end_seconds": 7.628,
+      "text": "For this synthetic project, the agreed storage location for P-0201 is ZONE-B until installation."
+    },
+    {
+      "segment_id": "S2",
+      "start_seconds": 8.128,
+      "end_seconds": 17.036,
+      "text": "Perhaps we could install P-0201 in ROOM-305. This is a suggestion only, not an agreed change."
+    },
+    {
+      "segment_id": "S3",
+      "start_seconds": 17.536,
+      "end_seconds": 24.534,
+      "text": "The approved installation location in the sample register for P-0201 remains ROOM-405."
+    },
+    {
+      "segment_id": "S4",
+      "start_seconds": 25.034,
+      "end_seconds": 31.537,
+      "text": "We have not selected a delivery gate for the next shipment. We need that information confirmed."
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEMO-MTG-02-D1",
+      "asset_id": "P-0201",
+      "topic": "storage_location",
+      "value": "ZONE-B",
+      "status": "recorded_decision",
+      "segment_id": "S1",
+      "quote": "For this synthetic project, the agreed storage location for P-0201 is ZONE-B until installation.",
+      "supersedes": null
+    },
+    {
+      "decision_id": "DEMO-MTG-02-D2",
+      "asset_id": "P-0201",
+      "topic": "installation_location",
+      "value": "ROOM-305",
+      "status": "proposal",
+      "segment_id": "S2",
+      "quote": "Perhaps we could install P-0201 in ROOM-305. This is a suggestion only, not an agreed change.",
+      "supersedes": null
+    }
+  ]
+}
