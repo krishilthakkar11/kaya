@@ -4,12 +4,13 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
+from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 from dotenv import load_dotenv
 
 from site_context import ai, questions, placement_media
-from site_context.models import Meeting, Observation, PlacementRequest, Project, Segment, Requirement
+from site_context.models import DeliveryLookup, DeliveryReference, Meeting, Observation, PlacementRequest, Project, Segment, Requirement
 from site_context.service import SiteService
 from site_context.store import Store
 
@@ -26,7 +27,8 @@ def capabilities() -> dict:
     return {
         "name": "Site Context prototype", "model_configured": ai.configuration()["configured"],
         "provider": ai.configuration()["provider"],
-        "offline": ["import_project", "import_requirement", "reconcile_delivery", "check_placement", "ingest_meeting", "find_decisions"],
+        "offline": ["import_project", "import_delivery_reference", "resolve_delivery_reference", "import_requirement",
+                    "reconcile_delivery", "check_placement", "ingest_meeting", "find_decisions"],
         "requires_model": ["inspect_photo", "extract_meeting_decisions", "ask_project", "verify_material_placement"],
         "not_implemented": ["raw PDF parsing", "audio transcription", "joining live meetings", "Kaya production connector"],
         "web_workbench": "Run Start Web.cmd to open the local testing interface on port 8766.",
@@ -36,8 +38,24 @@ def capabilities() -> dict:
 
 
 @mcp.tool()
-def verify_material_placement(request: placement_media.MediaPlacementRequest) -> dict:
-    """Check a tagged asset and its visible room against project records. For provide_evidence, show the finding and pass the returned follow_up_id with one replacement photo or clip. For complete or review_with_engineer, return the report to the caller."""
+def resolve_delivery_reference(reference: DeliveryLookup) -> dict[str, Any]:
+    """Resolve a supervisor's client name, date, project, team, shipment or delivery reference to a single delivery.
+    Pass only known details, using YYYY-MM-DD for dates. Ask for clarification if multiple deliveries match.
+    If resolved, use its project_id and delivery_id to verify each asset with the relevant media. The lookup does not verify placement."""
+    return service.run("resolve_delivery_reference", lambda: service.resolve_delivery_reference(reference))
+
+
+@mcp.tool()
+def import_delivery_reference(reference: DeliveryReference) -> dict[str, Any]:
+    """Link a sourced client and delivery record to an existing project, shipment, and allocated assets."""
+    return service.run("import_delivery_reference", lambda: service.import_delivery_reference(reference))
+
+
+@mcp.tool()
+def verify_material_placement(request: placement_media.MediaPlacementRequest) -> dict[str, Any]:
+    """Check one tagged asset and its visible room. Pass the resolved delivery_id to restrict the check to that delivery's assets.
+    For provide_evidence, pass the returned follow_up_id and the same project, assignment and delivery with one replacement photo or clip.
+    A match verifies the observed asset's placement only."""
     return service.run("verify_material_placement", lambda: placement_media.verify(service, request))
 
 

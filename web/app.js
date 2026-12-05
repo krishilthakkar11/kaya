@@ -99,9 +99,11 @@ async function openSource(source) {
 }
 function renderResult(result, target) {
   const status=result.status || 'evidence_found';
-  const title=result.next_action === 'provide_evidence' ? 'More evidence needed' : ({manual_review:'Engineer review needed',observed_match:'Observed evidence matches',needs_review:'Review needed',mismatch:'Location mismatch',conflict:'Records disagree',unknown:'Cannot verify from these records',evidence_found:'Supporting statements found',extracted_for_review:'Extraction ready for review'})[status] || nice(status);
+  const title=result.next_action === 'provide_evidence' ? 'More evidence needed' : ({manual_review:'Engineer review needed',observed_match:'Correct location',needs_review:'Review needed',mismatch:'Wrong location',conflict:'Records disagree',unknown:'Cannot verify from these records',evidence_found:'Supporting statements found',extracted_for_review:'Extraction ready for review'})[status] || nice(status);
   const klass=({needs_review:'review',mismatch:'conflict',conflict:'conflict',unknown:'unknown'})[status] || '';
-  const guidance = result.message || (result.next_action === 'provide_evidence' ? 'Choose a follow-up file to check the same placement.' :
+  const placementCompared = result.examined_views && result.next_action === 'complete';
+  const guidance = result.placement_guidance || result.message || (placementCompared ? 'The observed location was checked against the saved assignment.' :
+    result.next_action === 'provide_evidence' ? 'Choose a follow-up file to check the same placement.' :
     result.requires_human_review ? 'Review the evidence before taking action.' : 'This finding does not authorize receipt or installation.');
   let html=`<div class="card-heading"><h2>Verification report</h2><button class="quiet export-result">Export JSON</button></div><div class="result-banner ${klass}"><strong>${esc(title)}</strong><p>${esc(guidance)}</p></div>`;
   if(result.execution_mode) html+='<span class="tag subtle">Reviewed fixtures · no AI call</span>';
@@ -109,7 +111,8 @@ function renderResult(result, target) {
   html+=(result.findings||[]).map(f=>`<article class="finding"><h4>${esc(nice(f.code))}</h4><p>${esc(f.message)}</p><div class="sources">${(f.sources||[]).map(sourceChip).join('')}</div></article>`).join('');
   if(result.decisions) html+=result.decisions.map(d=>`<article class="decision"><span class="tag">${esc(d.superseded?'Superseded':nice(d.status))}</span><strong> ${esc(d.asset_id)} · ${esc(d.value)}</strong><blockquote>${esc(d.quote)}</blockquote>${sourceChip(d.source)}</article>`).join('');
   if(result.meeting_evidence?.decisions?.length) html+=`<details class="json-details"><summary>Related meeting statements (${result.meeting_evidence.decisions.length})</summary>${result.meeting_evidence.decisions.map(d=>`<article class="decision"><span class="tag">${esc(nice(d.status))}</span><blockquote>${esc(d.quote)}</blockquote>${sourceChip(d.source)}</article>`).join('')}</details>`;
-  html+=`<div class="result-meta"><span>Evidence strength: ${Math.round((result.confidence||0)*100)}% · heuristic, not a probability</span><span>${result.elapsed_seconds!==undefined?result.elapsed_seconds+'s · ':''}Human approval retained</span></div><details class="json-details"><summary>Structured output</summary><pre>${esc(JSON.stringify(result,null,2))}</pre></details>`;
+  const strength = result.examined_views ? '' : `Evidence strength: ${Math.round((result.confidence||0)*100)}% · heuristic, not a probability`;
+  html+=`<div class="result-meta"><span>${strength}</span><span>${result.elapsed_seconds!==undefined?result.elapsed_seconds+'s · ':''}Human approval retained</span></div><details class="json-details"><summary>Structured output</summary><pre>${esc(JSON.stringify(result,null,2))}</pre></details>`;
   $(target).innerHTML=html;
   $(target).querySelector('.export-result').addEventListener('click',()=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
@@ -262,9 +265,13 @@ async function verifyPlacement(event) {
     renderResult(report, '#placement-result');
     const summary = document.createElement('p');
     const roomLabel = report.observed_room_label || report.observed_location_id;
-    summary.textContent = [project_id, purpose, report.asset_id, roomLabel && 'Observed '+roomLabel,
-      roomLabel !== report.observed_location_id && report.observed_location_id && 'Resolved to '+report.observed_location_id,
-      report.expected_location_id && 'Assigned '+report.expected_location_id].filter(Boolean).join(' · ');
+    const assignment = report.expected_location_id &&
+      `${report.asset_id} is assigned to ${report.expected_location_id} for ${purpose}.`;
+    const room = roomLabel && `Room sign reads ${roomLabel}.`;
+    const possibleMismatch = report.room_number_differs &&
+      'If that sign shows the unit’s current room, the unit is in the wrong room.';
+    summary.textContent = [assignment || [project_id, purpose, report.asset_id].filter(Boolean).join(' · '),
+      room, possibleMismatch].filter(Boolean).join(' ');
     target.prepend(summary);
     const labels = [['asset',report.asset_candidates],['room',report.room_candidates]];
     for (const [kind, ids] of labels) {
@@ -277,8 +284,9 @@ async function verifyPlacement(event) {
     if (report.asset_match_method === 'word_spelling' || report.room_match_method === 'word_spelling'
         || (report.observed_asset_label && report.observed_asset_label !== report.asset_id && report.asset_id)) {
       const detail = document.createElement('p');
-      detail.textContent = 'Label read as '+report.observed_asset_label+' / '+report.observed_room_label+
-        '. Project lookup returned '+report.asset_id+' / '+report.observed_location_id+'.';
+      const rawLabels = [report.observed_asset_label, report.observed_room_label].filter(Boolean);
+      const ids = [report.asset_id, report.observed_location_id].filter(Boolean);
+      detail.textContent = `Labels read as ${rawLabels.join(' / ')}. Project lookup returned ${ids.join(' / ')}.`;
       summary.after(detail);
     }
     placementFollowUp = report.follow_up_id;

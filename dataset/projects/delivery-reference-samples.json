@@ -1,0 +1,30 @@
+[
+  {
+    "client_name": "Northstar Facilities",
+    "client_id": "DEMO-CLIENT-NORTHSTAR",
+    "project_id": "home-lab-v1",
+    "team_id": "DEMO-TEAM-INSTALL",
+    "shipment_id": "DEMO-HOME-SHIP-001",
+    "delivery_id": "DEMO-DLV-1205",
+    "delivery_date": "2026-12-05",
+    "asset_ids": ["UNIT-A", "UNIT-B"],
+    "source": {
+      "document_id": "dataset/projects/delivery-reference-samples.json",
+      "locator": "/0"
+    }
+  },
+  {
+    "client_name": "Northstar Facilities",
+    "client_id": "DEMO-CLIENT-NORTHSTAR",
+    "project_id": "harbor-v1",
+    "team_id": "DEMO-TEAM-STORAGE",
+    "shipment_id": "SHIP-001",
+    "delivery_id": "DEMO-DLV-1204",
+    "delivery_date": "2026-12-04",
+    "asset_ids": ["P-0101"],
+    "source": {
+      "document_id": "dataset/projects/delivery-reference-samples.json",
+      "locator": "/1"
+    }
+  }
+]

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -45,6 +45,28 @@ class Allocation(Record):
     asset_id: str = Field(min_length=1)
     purpose: Literal["storage", "installation"]
     location_id: str = Field(min_length=1)
+    source: Source
+
+
+class DeliveryLookup(Record):
+    client_name: str | None = Field(default=None, min_length=1, max_length=200)
+    client_id: str | None = Field(default=None, min_length=1, max_length=160)
+    project_id: str | None = Field(default=None, min_length=1, max_length=160)
+    team_id: str | None = Field(default=None, min_length=1, max_length=160)
+    shipment_id: str | None = Field(default=None, min_length=1, max_length=160)
+    delivery_id: str | None = Field(default=None, min_length=1, max_length=160)
+    delivery_date: date | None = None
+
+
+class DeliveryReference(Record):
+    client_name: str = Field(min_length=1, max_length=200)
+    client_id: str = Field(min_length=1, max_length=160)
+    project_id: str = Field(min_length=1, max_length=160)
+    team_id: str | None = Field(default=None, min_length=1, max_length=160)
+    shipment_id: str = Field(min_length=1, max_length=160)
+    delivery_id: str = Field(min_length=1, max_length=160)
+    delivery_date: date
+    asset_ids: list[str] = Field(min_length=1)
     source: Source
 
 

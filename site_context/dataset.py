@@ -4,7 +4,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from .models import Meeting, Observation, PlacementRequest, Project
+from .models import DeliveryReference, Meeting, Observation, PlacementRequest, Project
 from .service import SiteService
 from .store import Store
 
@@ -36,6 +36,9 @@ class Dataset:
     def seed(self, service):
         for item in self.manifest["projects"]:
             service.import_project(self.project_record(item["id"]))
+        if self.home_lab:
+            for record in self.read("dataset/projects/delivery-reference-samples.json"):
+                service.import_delivery_reference(DeliveryReference.model_validate(record))
         for item in self.manifest["meetings"]:
             if item.get("default"):
                 service.ingest_meeting(Meeting.model_validate(self.read(item["record"])))
