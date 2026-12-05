@@ -9,6 +9,7 @@ import mimetypes
 import os
 import re
 import secrets
+import socket
 import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -18,7 +19,7 @@ from urllib.parse import unquote, urlparse
 from dotenv import load_dotenv
 from pydantic import ValidationError
 
-from site_context import ai, questions
+from site_context import ai, questions, placement_media
 from site_context.dataset import Dataset
 from site_context.models import Meeting, Observation, PlacementRequest, Project, Segment, Requirement
 from site_context.service import SiteService
@@ -46,6 +47,9 @@ class Workbench:
 
     def post(self,path,body):
         service=self.service
+        if path == "/api/verify-material-placement":
+            request = placement_media.MediaPlacementRequest.model_validate(body)
+            return service.run("verify_material_placement", lambda: placement_media.verify(service, request))
         if path=="/api/scenario": return self.dataset.execute(body["scenario_id"])
         if path=="/api/evaluate": return self.dataset.evaluate()
         if path=="/api/settings":
@@ -187,6 +191,15 @@ def handler_for(app):
     return Handler
 
 
+class WorkbenchHTTPServer(ThreadingHTTPServer):
+    def server_bind(self):
+        if os.name == "nt":
+            self.allow_reuse_address = False
+            self.allow_reuse_port = False
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main():
     parser=argparse.ArgumentParser(description="Local Site Context web testing interface")
     parser.add_argument("--port",type=int,default=8766)
@@ -194,7 +207,10 @@ def main():
     args=parser.parse_args()
     load_dotenv(ROOT/".env",override=False)
     app=Workbench()
-    server=ThreadingHTTPServer(("127.0.0.1",args.port),handler_for(app))
+    try:
+        server = WorkbenchHTTPServer(("127.0.0.1", args.port), handler_for(app))
+    except OSError as error:
+        parser.exit(1, f"Could not open port {args.port}: {error}. Stop the previous workbench before restarting, or choose another --port.\n")
     url=f"http://127.0.0.1:{args.port}"
     print(f"Site Context testing interface: {url}",flush=True)
     print("Local only. Fixture checks need no API key. Paid AI calls require an explicit action.",flush=True)

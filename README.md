@@ -18,11 +18,10 @@ For an occupied port, use `web_app.py --port 8770` and open the printed address.
 
 ## First tests
 
-1. **Site checks:** choose a project and delivery case. Run verification and inspect PO, prior receipts, quantities due today, and confirmed observations. Click source references to view originals.
-2. Switch to **Placement** to test storage versus installation, wrong locations, missing location evidence, and conflicts with meeting decisions.
-3. **Decision memory:** play synthetic meeting audio or click a transcript timestamp. Search by asset and topic; example contexts demonstrate proposals, conflicts, explicit replacement, and missing evidence.
-4. **Test data library:** inspect PDFs, project JSON, and site plans. Run the reserved workflow cases.
-5. **Test your own evidence:** import a project JSON, edit observations, or use optional model-based photo extraction. Forms use the same service functions exposed through MCP.
+1. **Ask project:** choose a project database and ask about equipment locations, orders, deliveries or recorded decisions. Optionally attach a photo and choose **Check the equipment's location** for an identity-and-room check. This uses the configured model.
+2. **Test data library:** inspect the sample PDFs, project JSON and site plans, open the home testing guide, or run the reserved workflow cases without a model call.
+3. **Import your own project:** use **Import project JSON** in Test data library. The imported project becomes available in Ask project.
+4. **Model settings:** configure the provider and model used for questions and photo extraction.
 
 The interface uses structured asset IDs and topics. It is not an unrestricted chatbot, and it does not join live meetings.
 
@@ -69,7 +68,19 @@ The adapter reports model, token usage, and latency. Approximate cost requires t
 
 ## MCP
 
+**FinalCheck** opens on the workbench home screen. Select a project and storage or installation, then upload one equipment-only JPEG, PNG, WebP (up to 6 MB), or MP4 (up to 18 MB, 30 seconds, 4K). Frame the complete unique tag attached to one item and its fixed current-room sign together. For video, hold both labels steady. Install FFmpeg and ffprobe on PATH for video. Up to eight timestamped frames go to the configured vision model in one call. The submitted photo or clip remains available in the browser for reviewing this result.
+
+Call the same workflow through MCP with `verify_material_placement` or POST to `/api/verify-material-placement`. The MCP arguments wrap the following fields in `request`; the web endpoint accepts them directly. Set `project_id`, `purpose` (`storage` or `installation`), `mime_type`, and `media_base64` (raw base64 without a data URL prefix). Import your project allocation snapshot first when starting with an empty MCP database.
+
+The server compares the observed IDs against the selected project and purpose, and returns a sourced match, mismatch, unresolved evidence or record conflict. Separate views of an asset and a room cannot establish placement. Confidence is a heuristic. For example, try project `home-lab-v1` in the web app with the printable labels from the home lab. Upload a view of UNIT-A and ROOM-405 for installation, then try the same evidence against `home-lab-changed-v2`.
+
 The web interface and MCP server share service logic and the default persistent database, `runtime/site-context.sqlite3`. Starting the web app seeds the generated default records. Scenario-specific meeting updates remain isolated.
+
+If FinalCheck returns `next_action=provide_evidence`, show the finding and send a replacement capture with its `follow_up_id` for the same project and purpose. The web form carries this ID automatically. The new capture must show the asset and room together. A clear follow-up can resolve the check. An inconclusive follow-up returns `review_with_engineer` and ends the capture request. Repeating the original file skips another model call.
+
+FinalCheck transcribes visible complete labels and partial text before searching the selected project's allocation records. Letter case, Unicode dash variants and word separators are normalized. One spelling edit in an alphabetic word can resolve when a separate identifying code is intact and the lookup is unique. Serial digits and leading zeros remain significant. Partial labels and lookalike characters produce unconfirmed suggestions. A verdict requires a confident asset and room reading in the same view. The structured report retains the original labels and the matching methods.
+
+With FFmpeg available, an unreadable photo gets one additional model call with rotated views. The report totals usage across both calls.
 
 Generic local host configuration:
 
@@ -92,7 +103,7 @@ For local Streamable HTTP at `http://127.0.0.1:8765/mcp`:
 
 This configuration is not an Amber integration verified by Kaya. Confirm their transport/authentication with organizers. Do not expose these local unauthenticated endpoints publicly without production authentication and access controls.
 
-Tools: `capabilities`, `import_project`, `reconcile_delivery`, `check_placement`, `ingest_meeting`, `find_decisions`, `inspect_photo`, `extract_meeting_decisions`.
+Tools include `verify_material_placement`, `capabilities`, `import_project`, `import_requirement`, `reconcile_delivery`, `check_placement`, `ingest_meeting`, `find_decisions`, `inspect_photo`, `extract_meeting_decisions`, and `ask_project`.
 
 Schemas are in `site_context/models.py`; smaller examples remain in `samples/`. References are supplied evidence pointers. Exact-quote validation does not independently authenticate documents or prove that a quote entails an extracted claim. Meeting statements never silently override approved records, and the service does not approve receipt or installation.
 

@@ -65,8 +65,8 @@ class SiteService:
     def reconcile(self, project_id: str, shipment_id: str, observations: list[Observation]):
         return engine.reconcile(self.project(project_id), shipment_id, observations)
 
-    def placement(self, project_id: str, observation: PlacementRequest):
-        output = engine.check_placement(self.project(project_id), observation)
+    def placement(self, project_id: str, observation: PlacementRequest, *, exact_location=False):
+        output = engine.check_placement(self.project(project_id), observation, exact_location=exact_location)
         topic = f"{observation.purpose}_location"
         memory = engine.decision_records(self.meetings(project_id), observation.asset_id, topic)
         output["meeting_evidence"] = memory

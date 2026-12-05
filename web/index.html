@@ -5,11 +5,11 @@
 <aside class="sidebar">
   <a class="brand" href="/"><span class="brand-mark">S<span></span></span><span>Site Context<small>FIELD VERIFICATION</small></span></a>
   <div class="workspace-label">WORKSPACE</div>
-  <nav aria-label="Workspace"><button class="nav active" data-page="ask"><span>?</span> Ask project</button><button class="nav" data-page="checks"><span>▣</span> Site checks</button><button class="nav" data-page="memory"><span>◷</span> Decision memory</button><button class="nav" data-page="library"><span>▤</span> Test data library</button><button class="nav" data-page="settings"><span>⚙</span> Model settings</button></nav>
+  <nav aria-label="Workspace"><button class="nav active" data-page="placement">FinalCheck</button><button class="nav" data-page="ask"><span>?</span> Ask project</button><button class="nav" data-page="library"><span>▤</span> Test data library</button><button class="nav" data-page="settings"><span>⚙</span> Model settings</button></nav>
   <div class="sidebar-bottom"><span class="local-pill">LOCAL WORKSPACE</span><p>Check the evidence.<br>Keep the decision human.</p><small>Synthetic test project · Track 02</small></div>
 </aside>
 <main>
-  <header class="topbar"><div><span class="crumb">Workspace</span><span class="slash">/</span><span id="page-label">Site checks</span></div><button class="quiet" id="model-status">Offline fixtures</button></header>
+  <header class="topbar"><div><span class="crumb">Workspace</span><span class="slash">/</span><span id="page-label">Ask project</span></div><button class="quiet" id="model-status">Offline fixtures</button></header>
   <div id="notice" class="notice" role="status" hidden></div>
   <section id="connection-help" class="card connection-help" role="alert" hidden>
     <h2>The workbench needs its local server</h2>
@@ -17,7 +17,22 @@
     <p class="help">If you closed the terminal, double-click Start Web.cmd again. This connection does not need an API key.</p>
     <button id="retry-connection" class="primary">Retry connection</button>
   </section>
-  <section id="page-ask" class="page">
+  <section id="page-placement" class="page" hidden>
+    <div class="page-heading"><div><h1>FinalCheck</h1><p>Check a material's location against its project assignment.</p></div></div>
+    <div class="ask-layout">
+      <section class="card"><form id="placement-form">
+        <label for="placement-project">Project</label><select id="placement-project" required></select>
+        <label for="placement-purpose">Assignment</label><select id="placement-purpose"><option value="installation">Installation</option><option value="storage">Storage</option></select>
+        <label for="placement-file">Photo or short video</label><input id="placement-file" type="file" required accept="image/jpeg,image/png,image/webp,video/mp4">
+        <p class="help">Show one material's complete serial or asset tag together with its fixed room sign. Keep people out of view. Use a photo up to 6 MB or an MP4 up to 30 seconds and 18 MB. Hold both labels steady in a video.</p>
+        <p class="help" id="placement-model"></p>
+        <button id="placement-submit" class="primary full" type="submit">Verify placement</button>
+        <button id="placement-new" type="button" class="text-button" hidden>Start a new placement check</button>
+      </form></section>
+      <section id="placement-result" class="card" aria-live="polite"><h2>Placement report</h2><p>The report shows the observed location, the project assignment, or the evidence needed to finish the check.</p></section>
+    </div>
+  </section>
+  <section id="page-ask" class="page" hidden>
     <div class="page-heading"><div><div class="eyebrow">PHOTO + QUESTION + PROJECT RECORDS</div><h1>Does this match the plan?</h1><p>Ask about a project or add a photo. Get an answer with the records behind it.</p></div><span class="tag">Synthetic test workspace</span></div>
     <div class="ask-layout">
       <section class="card ask-compose">
@@ -40,49 +55,19 @@
           </details>
           <p id="ask-model-note" class="help"></p><button id="ask-submit" type="submit" class="primary full">Ask project</button>
         </form>
-        <p class="help">Need different records? Import project or reviewed meeting JSON in Site checks or Decision memory.</p>
+        <p class="help">Need different records? Import project JSON in Test data library.</p>
       </section>
       <section id="ask-result" class="card ask-answer" aria-live="polite"><div class="empty-state"><div class="empty-icon">?</div><h3>An answer you can check.</h3><p>Ask about orders, expected deliveries, asset locations or recorded decisions. Missing evidence stays unknown.</p></div></section>
     </div>
   </section>
-  <section id="page-checks" class="page" hidden>
-    <div class="page-heading"><div><div class="eyebrow">OBSERVATION + PROJECT CONTEXT</div><h1>Is the site telling the same story?</h1><p>Match a delivery or location to its records. See the evidence behind every finding.</p></div><span class="tag">Synthetic test workspace</span></div>
-    <div class="mode-strip"><div><strong>Fixture mode</strong><span>Runs the checking logic on reviewed sample observations. No AI calls.</span></div><button id="go-live" class="text-button">Test your own evidence</button></div>
-    <div class="check-layout">
-      <section class="card scenario-panel"><div class="card-heading"><div><span class="step">01</span><h2>Choose a test case</h2></div><span class="muted" id="case-count"></span></div>
-        <label for="project-select">Project</label><select id="project-select"></select>
-        <div class="segmented" id="case-filter"><button class="selected" data-kind="delivery">Deliveries</button><button data-kind="placement">Placement</button></div>
-        <div id="scenario-list" class="scenario-list"></div>
-      </section>
-      <div class="check-content">
-        <section class="card"><div class="card-heading"><div><span class="step">02</span><h2>Review the evidence</h2></div><span class="tag subtle" id="split-tag"></span></div>
-          <div class="case-intro"><h3 id="case-title">Loading test cases…</h3><p id="case-description"></p></div>
-          <div id="evidence-gallery" class="evidence-gallery"></div><div id="record-summary" class="record-summary"></div>
-          <div class="action-row"><span class="muted">Original records and observations stay unchanged.</span><button class="primary" id="run-case">Run verification</button></div>
-        </section>
-        <section id="result-card" class="card result-card" aria-live="polite"><div class="empty-state"><div class="empty-icon">✓</div><h3>A finding you can trace.</h3><p>Run a check to see what matches, what needs attention, and what cannot be verified.</p></div></section>
-      </div>
-    </div>
-    <section id="custom-checks" class="card custom-panel"><div class="card-heading"><div><h2>Test your own evidence</h2><p>Import a project record, then supply observations or analyze a photo.</p></div><label class="button secondary">Import project JSON<input id="project-upload" type="file" accept=".json,application/json" hidden></label></div>
-      <div class="custom-grid"><div><label for="custom-project">Project record</label><select id="custom-project"></select><label for="custom-shipment">Shipment</label><select id="custom-shipment"></select>
-        <label for="photo-upload">Equipment photo</label><input id="photo-upload" type="file" accept="image/png,image/jpeg,image/webp" capture="environment"><div id="upload-preview" class="upload-preview"></div><button class="secondary" id="analyze-photo">Analyze photo with model</button><p class="help">Requires a configured API key. This action may incur API charges. Keep people out of the image.</p></div>
-      <div><label for="observation-json">Observations JSON</label><textarea id="observation-json" spellcheck="false" rows="10" placeholder="Load a fixture or add a model-extracted observation."></textarea><div class="action-row"><button class="quiet" id="copy-fixture">Use selected fixture</button><button class="primary" id="check-custom">Check delivery</button></div><p class="help">Model extraction is a draft. Review identities and quantities before checking.</p></div></div>
-      <div class="placement-form"><h3>Check an asset location</h3><div class="form-grid"><div><label for="asset-id">Asset ID</label><input id="asset-id" placeholder="P-0101"></div><div><label for="location-purpose">Purpose</label><select id="location-purpose"><option value="storage">Temporary storage</option><option value="installation">Final installation</option></select></div><div><label for="location-id">Observed room / zone</label><input id="location-id" placeholder="ZONE-B"></div><button class="secondary" id="check-location">Check location</button></div><p class="help">Use a room marker or an explicitly confirmed location. Selecting a place is a supplied observation, not automatic camera localization.</p></div>
-    </section>
-  </section>
-  <section id="page-memory" class="page" hidden>
-    <div class="page-heading"><div><div class="eyebrow">A RECORD OF WHAT WAS SAID</div><h1>Decisions, with their context.</h1><p>Find the exact statement. Keep suggestions, agreements, and later changes distinct.</p></div><span class="tag">Synthetic voices only</span></div>
-    <div class="memory-layout"><section class="card"><div class="card-heading"><h2>Meeting evidence</h2><label class="button secondary">Import meeting JSON<input id="meeting-upload" type="file" accept=".json" hidden></label></div><label for="meeting-select">Meeting</label><select id="meeting-select"></select><div class="audio-wrap"><audio id="meeting-audio" controls preload="metadata"></audio><p class="help" id="audio-note"></p></div><div id="transcript" class="transcript"></div><details class="draft-extraction"><summary>Extract decisions from this transcript with AI</summary><p class="help">An explicit paid model call. Review the resulting draft before importing it.</p><button class="secondary" id="extract-meeting">Extract draft decisions</button><pre id="meeting-draft" hidden></pre><button class="secondary" id="save-meeting-draft" hidden>Import reviewed draft</button></details></section>
-    <div><section class="card"><div class="card-heading"><h2>Ask the project memory</h2></div><label for="memory-project">Project</label><select id="memory-project"></select><label for="memory-case">Example question</label><select id="memory-case"></select><label for="memory-asset">Asset ID</label><input id="memory-asset" placeholder="P-0101"><label for="memory-topic">What do you need to know?</label><select id="memory-topic"><option value="storage_location">Agreed storage location</option><option value="installation_location">Installation discussion</option><option value="delivery_gate">Delivery gate</option><option value="">All recorded topics</option></select><button class="primary full" id="search-decisions">Find supporting decisions</button><p class="help">Searches the supplied records. Example contexts can include later synthetic meetings. “Not found” does not mean it was never discussed.</p></section><section id="memory-result" class="card memory-result"><div class="empty-state"><h3>Every answer starts with evidence.</h3><p>Search an asset and topic to retrieve original statements.</p></div></section></div></div>
-  </section>
   <section id="page-library" class="page" hidden>
     <section class="card" id="home-lab-card" hidden><h2>Test at home</h2><p>Use two household objects, printed asset labels and room signs. Test correct placement, swapped units, missing evidence and conflicting records.</p><a class="button secondary" href="/home-lab.html">Open home testing guide</a></section>
-    <div class="page-heading"><div><div class="eyebrow">LINKED INPUTS, KNOWN OUTCOMES</div><h1>A small site. A thorough test.</h1><p>Explore the generated records, evidence, and reserved evaluation projects.</p></div><button class="primary" id="evaluate">Run reserved test cases</button></div>
+    <div class="page-heading"><div><div class="eyebrow">LINKED INPUTS, KNOWN OUTCOMES</div><h1>A small site. A thorough test.</h1><p>Explore the generated records, evidence, and reserved evaluation projects.</p></div><div class="action-row"><label class="button secondary">Import project JSON<input id="project-upload" type="file" accept=".json,application/json" hidden></label><button class="primary" id="evaluate">Run reserved test cases</button></div></div>
     <div id="dataset-stats" class="stats-grid"></div><div class="info-box">All projects, identifiers, images, and conversations are synthetic. Passing fixture checks measures software behavior, not real-world image or audio accuracy.</div><div id="project-library" class="project-library"></div><section class="card" id="evaluation-card" hidden></section>
   </section>
   <section id="page-settings" class="page" hidden>
-    <div class="page-heading"><div><div class="eyebrow">OPTIONAL HOSTED MODEL</div><h1>Connect the model when you’re ready.</h1><p>Fixture checks work without a key. Photo and transcript extraction use the configured model.</p></div></div>
-    <section class="card settings-card"><div class="card-heading"><h2>AI configuration</h2><span id="settings-badge" class="tag"></span></div><form id="settings-form"><label for="model-provider">Provider</label><select id="model-provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select><label for="api-key">API key</label><input id="api-key" type="password" autocomplete="off" placeholder="Leave blank to keep an existing key"><p class="help">Kept in this local server's memory for this session. Never returned to the browser or written by this form to disk.</p><label for="model-id">Model ID</label><input id="model-id" placeholder="gemini-3.8-flash"><div class="action-row"><button type="button" class="quiet danger" id="clear-key">Clear session key</button><button class="primary" type="submit">Save configuration</button></div></form><div class="info-box">Saving configuration makes no API call. Clicking Ask project, Analyze photo, or Extract draft decisions sends the selected evidence to the configured provider and may incur charges. Audio playback stays local.</div><p class="help">For Gemini, paste your replacement key into GEMINI_API_KEY in this folder's ignored .env file. Keep SITE_CONTEXT_PROVIDER=gemini and SITE_CONTEXT_MODEL=gemini-3.8-flash. Restart the web server after editing it. Never share or commit your .env.</p></section>
+    <div class="page-heading"><div><div class="eyebrow">OPTIONAL HOSTED MODEL</div><h1>Connect the model when you’re ready.</h1><p>The test data library works without a key. Ask project and photo analysis use the configured model.</p></div></div>
+    <section class="card settings-card"><div class="card-heading"><h2>AI configuration</h2><span id="settings-badge" class="tag"></span></div><form id="settings-form"><label for="model-provider">Provider</label><select id="model-provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select><label for="api-key">API key</label><input id="api-key" type="password" autocomplete="off" placeholder="Leave blank to keep an existing key"><p class="help">Kept in this local server's memory for this session. Never returned to the browser or written by this form to disk.</p><label for="model-id">Model ID</label><input id="model-id" placeholder="gemini-3.8-flash"><div class="action-row"><button type="button" class="quiet danger" id="clear-key">Clear session key</button><button class="primary" type="submit">Save configuration</button></div></form><div class="info-box">Saving configuration makes no API call. Asking a question sends the selected project records and any attached photo to the configured provider and may incur charges.</div><p class="help">For Gemini, paste your replacement key into GEMINI_API_KEY in this folder's ignored .env file. Keep SITE_CONTEXT_PROVIDER=gemini and SITE_CONTEXT_MODEL=gemini-3.8-flash. Restart the web server after editing it. Never share or commit your .env.</p></section>
   </section>
   <footer>Site Context · Local test workbench <span>Evidence informs. A person approves.</span></footer>
 </main>

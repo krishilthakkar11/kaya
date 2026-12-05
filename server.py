@@ -8,7 +8,7 @@ from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 from dotenv import load_dotenv
 
-from site_context import ai, questions
+from site_context import ai, questions, placement_media
 from site_context.models import Meeting, Observation, PlacementRequest, Project, Segment, Requirement
 from site_context.service import SiteService
 from site_context.store import Store
@@ -27,12 +27,18 @@ def capabilities() -> dict:
         "name": "Site Context prototype", "model_configured": ai.configuration()["configured"],
         "provider": ai.configuration()["provider"],
         "offline": ["import_project", "import_requirement", "reconcile_delivery", "check_placement", "ingest_meeting", "find_decisions"],
-        "requires_model": ["inspect_photo", "extract_meeting_decisions", "ask_project"],
+        "requires_model": ["inspect_photo", "extract_meeting_decisions", "ask_project", "verify_material_placement"],
         "not_implemented": ["raw PDF parsing", "audio transcription", "joining live meetings", "Kaya production connector"],
         "web_workbench": "Run Start Web.cmd to open the local testing interface on port 8766.",
         "meeting_policy": "Synthetic transcripts only in the hackathon prototype.",
         "approval": "All consequential approvals remain with a human.",
     }
+
+
+@mcp.tool()
+def verify_material_placement(request: placement_media.MediaPlacementRequest) -> dict:
+    """Check a tagged asset and its visible room against project records. For provide_evidence, show the finding and pass the returned follow_up_id with one replacement photo or clip. For complete or review_with_engineer, return the report to the caller."""
+    return service.run("verify_material_placement", lambda: placement_media.verify(service, request))
 
 
 @mcp.tool()

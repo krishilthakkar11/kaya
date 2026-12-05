@@ -92,7 +92,7 @@ def reconcile(project: Project, shipment_id: str, observations: list[Observation
                   receipt_updated=False)
 
 
-def check_placement(project: Project, request: PlacementRequest) -> dict:
+def check_placement(project: Project, request: PlacementRequest, *, exact_location=False) -> dict:
     allocation = next((a for a in project.allocations if a.asset_id == request.asset_id and a.purpose == request.purpose), None)
     sources = [request.source.model_dump()]
     if allocation is None:
@@ -100,7 +100,8 @@ def check_placement(project: Project, request: PlacementRequest) -> dict:
     sources.append(allocation.source.model_dump())
     if not request.observed_location_id or request.confidence < THRESHOLD:
         return result("unknown", [finding("location_unverified", "Supply a readable room/zone marker or confirm the location. Do not infer a person's location.", sources, request.confidence)])
-    matches = normalize(allocation.location_id) == normalize(request.observed_location_id)
+    matches = (allocation.location_id == request.observed_location_id if exact_location else
+               normalize(allocation.location_id) == normalize(request.observed_location_id))
     return result("observed_match" if matches else "mismatch", [finding(
         "location_matches" if matches else "wrong_location",
         f"Observed {request.observed_location_id}; assigned {request.purpose} location is {allocation.location_id}. This comparison relies on the supplied location observation.",
