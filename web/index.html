@@ -1,76 +1,204 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site Context — Field verification</title><link rel="stylesheet" href="/styles.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Site Context | Field verification</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
 <body>
+<a class="skip-link" href="#workspace">Skip to workspace</a>
 <aside class="sidebar">
-  <a class="brand" href="/"><span class="brand-mark">S<span></span></span><span>Site Context<small>FIELD VERIFICATION</small></span></a>
-  <div class="workspace-label">WORKSPACE</div>
-  <nav aria-label="Workspace"><button class="nav active" data-page="placement">FinalCheck</button><button class="nav" data-page="ask"><span>?</span> Ask project</button><button class="nav" data-page="library"><span>▤</span> Test data library</button><button class="nav" data-page="settings"><span>⚙</span> Model settings</button></nav>
-  <div class="sidebar-bottom"><span class="local-pill">LOCAL WORKSPACE</span><p>Check the evidence.<br>Keep the decision human.</p><small>Synthetic test project · Track 02</small></div>
+  <a class="brand" href="/" aria-label="Site Context home">
+    <span class="brand-mark" aria-hidden="true">SC</span>
+    <span>Site Context<small>Field verification</small></span>
+  </a>
+  <nav aria-label="Workspace">
+    <button class="nav active" data-page="placement" aria-current="page"><span aria-hidden="true">✓</span>Final Check</button>
+    <button class="nav" data-page="ask"><span aria-hidden="true">?</span>Ask Project</button>
+    <button class="nav" data-page="library"><span aria-hidden="true">▤</span>Test Data Library</button>
+    <button class="nav" data-page="settings"><span aria-hidden="true">⚙</span>Model Settings</button>
+  </nav>
+  <div class="sidebar-bottom">Local testing workspace</div>
 </aside>
-<main>
-  <header class="topbar"><div><span class="crumb">Workspace</span><span class="slash">/</span><span id="page-label">Ask project</span></div><button class="quiet" id="model-status">Offline fixtures</button></header>
+<main id="workspace">
+  <header class="topbar">
+    <span id="page-label">Final Check</span>
+    <button class="quiet status-pill" id="model-status" data-page="settings">Checking model status…</button>
+  </header>
   <div id="notice" class="notice" role="status" hidden></div>
   <section id="connection-help" class="card connection-help" role="alert" hidden>
-    <h2>The workbench needs its local server</h2>
-    <p id="connection-message">Start Web.cmd must remain running while you use this page.</p>
-    <p class="help">If you closed the terminal, double-click Start Web.cmd again. This connection does not need an API key.</p>
+    <h2>Couldn’t connect to Site Context</h2>
+    <p id="connection-message"></p>
+    <p class="help">Start the local server from the project folder, then retry.</p>
     <button id="retry-connection" class="primary">Retry connection</button>
   </section>
-  <section id="page-placement" class="page" hidden>
-    <div class="page-heading"><div><h1>FinalCheck</h1><p>Check a material's location against its project assignment.</p></div></div>
-    <div class="ask-layout">
-      <section class="card"><form id="placement-form">
-        <label for="placement-project">Project</label><select id="placement-project" required></select>
-        <label for="placement-purpose">Assignment</label><select id="placement-purpose"><option value="installation">Installation</option><option value="storage">Storage</option></select>
-        <label for="placement-file">Photo or short video</label><input id="placement-file" type="file" required accept="image/jpeg,image/png,image/webp,video/mp4">
-        <p class="help">Show one material's complete serial or asset tag and the current room sign. Keep people out of view. Use a photo up to 6 MB or an MP4 up to 30 seconds and 18 MB. In a video, keep the view continuous and hold each label steady.</p>
-        <p class="help" id="placement-model"></p>
-        <button id="placement-submit" class="primary full" type="submit">Verify placement</button>
-        <button id="placement-new" type="button" class="text-button" hidden>Start a new placement check</button>
-      </form></section>
-      <section id="placement-result" class="card" aria-live="polite"><h2>Placement report</h2><p>The report shows the observed location, the project assignment, or the evidence needed to finish the check.</p></section>
-    </div>
-  </section>
-  <section id="page-ask" class="page" hidden>
-    <div class="page-heading"><div><div class="eyebrow">PHOTO + QUESTION + PROJECT RECORDS</div><h1>Does this match the plan?</h1><p>Ask about a project or add a photo. Get an answer with the records behind it.</p></div><span class="tag">Synthetic test workspace</span></div>
-    <div class="ask-layout">
-      <section class="card ask-compose">
-        <h2>Ask your project</h2><p class="help">Each question uses the selected project's imported database records. This is not connected to Kaya's production data.</p>
-        <form id="ask-form">
-          <label for="ask-project">Project database</label><select id="ask-project"></select>
-          <p class="help" id="ask-context-note"></p>
-          <label for="ask-check-type">What are you checking?</label><select id="ask-check-type"><option value="general">Ask a general question</option><option value="placement">Check the equipment's location</option></select><p class="help">A location check needs the exact unit ID and a readable room sign, or details you confirm yourself.</p>
-          <details id="ask-requirements" class="ask-context" hidden><summary>Saved project requirements</summary><div id="ask-requirement-list"></div></details>
-          <label for="ask-question">What would you like to check?</label><textarea id="ask-question" rows="4" maxlength="4000" required placeholder="Where should this equipment be installed? Does this delivery match the purchase order?"></textarea>
-          <div id="ask-examples" class="ask-examples"></div>
-          <label for="ask-photo">Photo (optional)</label><input id="ask-photo" type="file" accept="image/png,image/jpeg,image/webp" capture="environment"><div id="ask-preview" class="upload-preview"></div><button id="ask-clear-photo" type="button" class="text-button" hidden>Remove photo</button>
-          <p class="help">JPEG, PNG or WebP, up to 6 MB. Keep people out of the photo. Equipment labels and room signs should be readable.</p>
-          <details class="ask-context"><summary>Add location or delivery context</summary>
-            <label for="ask-asset">Asset ID (optional)</label><input id="ask-asset" maxlength="160" placeholder="Use the ID on the equipment label">
-            <label for="ask-location">Current room / zone (optional)</label><input id="ask-location" maxlength="160" placeholder="A location you can confirm, such as L3-PLANT">
-            <label for="ask-purpose">Location check</label><select id="ask-purpose"><option value="installation">Final installation</option><option value="storage">Temporary storage</option></select>
-            <label for="ask-shipment">Delivery to compare (optional)</label><select id="ask-shipment"></select>
-            <p class="help">Your entered location is treated as a supplied observation. A product label's destination does not prove its current location. Selecting a shipment enables a quantity comparison from the photo.</p>
-          </details>
-          <p id="ask-model-note" class="help"></p><button id="ask-submit" type="submit" class="primary full">Ask project</button>
-        </form>
-        <p class="help">Need different records? Import project JSON in Test data library.</p>
+
+  <section id="page-placement" class="page" aria-labelledby="placement-title" hidden>
+    <header class="page-heading">
+      <h1 id="placement-title">Final Check</h1>
+      <p>Verify that an item is in the room assigned to it for installation or storage.</p>
+    </header>
+    <div class="work-layout">
+      <form id="placement-form" class="card workflow">
+        <section class="step">
+          <h2><span class="step-number">1</span>Choose the assignment</h2>
+          <div class="field-grid">
+            <div><label for="placement-project">Project</label><select id="placement-project" required></select></div>
+            <div><label for="placement-purpose">Check location for</label><select id="placement-purpose"><option value="installation">Final installation</option><option value="storage">Temporary storage</option></select></div>
+          </div>
+        </section>
+        <section class="step">
+          <h2><span class="step-number">2</span>Add site evidence</h2>
+          <div id="placement-upload">
+            <p class="help" id="placement-capture">Show the room sign and the full asset ID on the item or box. For video, start at the sign and continue to the item inside the room in one clip. Hold each label steady.</p>
+            <label class="upload-field" for="placement-file">
+              <span id="placement-file-label">Choose a photo or video</span>
+              <span class="help" id="placement-file-formats">JPEG, PNG or WebP up to 6 MB · MP4 up to 30 seconds and 18 MB</span>
+            </label>
+            <input id="placement-file" class="file-input" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,.mp4" aria-describedby="placement-capture placement-file-formats placement-file-error">
+          </div>
+          <p id="placement-file-error" class="field-error" role="alert" hidden></p>
+          <div id="placement-preview" class="upload-preview" hidden></div>
+          <button id="placement-clear" type="button" class="text-button" hidden>Remove selected file</button>
+        </section>
+        <div id="placement-actions" class="form-actions">
+          <p class="help" id="placement-model"></p>
+          <button id="placement-settings" class="text-button" data-page="settings" type="button" hidden>Open Model Settings</button>
+          <button id="placement-submit" class="primary full" type="submit" aria-describedby="placement-model">Run Final Check</button>
+        </div>
+        <button id="placement-new" type="button" class="button secondary full" hidden>Start a new check</button>
+      </form>
+
+      <section id="placement-result" class="card result-panel" tabindex="-1" aria-label="Final Check report" aria-live="polite">
+        <h2><span class="step-number">3</span>Review the result</h2>
+        <div class="empty-state"><p>Your report will compare the room shown in your evidence with the room assigned in the project.</p></div>
       </section>
-      <section id="ask-result" class="card ask-answer" aria-live="polite"><div class="empty-state"><div class="empty-icon">?</div><h3>An answer you can check.</h3><p>Ask about orders, expected deliveries, asset locations or recorded decisions. Missing evidence stays unknown.</p></div></section>
     </div>
   </section>
-  <section id="page-library" class="page" hidden>
-    <section class="card" id="home-lab-card" hidden><h2>Test at home</h2><p>Use two household objects, printed asset labels and room signs. Test correct placement, swapped units, missing evidence and conflicting records.</p><a class="button secondary" href="/home-lab.html">Open home testing guide</a></section>
-    <div class="page-heading"><div><div class="eyebrow">LINKED INPUTS, KNOWN OUTCOMES</div><h1>A small site. A thorough test.</h1><p>Explore the generated records, evidence, and reserved evaluation projects.</p></div><div class="action-row"><label class="button secondary">Import project JSON<input id="project-upload" type="file" accept=".json,application/json" hidden></label><button class="primary" id="evaluate">Run reserved test cases</button></div></div>
-    <div id="dataset-stats" class="stats-grid"></div><div class="info-box">All projects, identifiers, images, and conversations are synthetic. Passing fixture checks measures software behavior, not real-world image or audio accuracy.</div><div id="project-library" class="project-library"></div><section class="card" id="evaluation-card" hidden></section>
+
+  <section id="page-ask" class="page" aria-labelledby="ask-title" hidden>
+    <header class="page-heading">
+      <h1 id="ask-title">Ask Project</h1>
+      <p>Ask about orders, deliveries, asset locations, or meeting decisions. Open the cited records to see where the answer came from.</p>
+    </header>
+    <div class="work-layout">
+      <form id="ask-form" class="card workflow">
+        <section class="step">
+          <h2><span class="step-number">1</span>Choose the records</h2>
+          <div class="field-grid">
+            <div><label for="ask-project">Project</label><select id="ask-project" required></select></div>
+            <div><label for="ask-check-type">Question type</label><select id="ask-check-type"><option value="general">General question</option><option value="placement">Check the equipment’s location</option></select></div>
+          </div>
+          <p class="help" id="ask-context-note"></p>
+          <details id="ask-requirements" class="disclosure" hidden><summary>Saved project requirements</summary><div id="ask-requirement-list"></div></details>
+        </section>
+        <section class="step">
+          <h2><span class="step-number">2</span>Write your question</h2>
+          <label class="visually-hidden" for="ask-question">Your question</label>
+          <textarea id="ask-question" rows="3" maxlength="4000" required placeholder="What would you like to know?"></textarea>
+          <div id="ask-examples" class="ask-examples" aria-label="Example questions"></div>
+        </section>
+        <section class="step">
+          <h2><span class="step-number">3</span>Add context <small>Optional</small></h2>
+          <p id="ask-location-hint" class="help" hidden>Show the full asset tag and current room sign in the same photo or continuous clip, or enter details you confirmed on site.</p>
+          <label class="upload-field" for="ask-file">
+            <span id="ask-file-label">Choose a photo or video</span>
+            <span class="help" id="ask-file-formats">JPEG, PNG or WebP up to 6 MB · MP4 up to 30 seconds and 18 MB</span>
+          </label>
+          <input id="ask-file" class="file-input" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,.mp4" aria-describedby="ask-file-formats ask-file-help ask-file-error">
+          <p id="ask-file-help" class="help">Keep labels readable. Video checks use sampled frames.</p>
+          <p id="ask-file-error" class="field-error" role="alert" hidden></p>
+          <div id="ask-preview" class="upload-preview" hidden></div>
+          <button id="ask-clear-file" type="button" class="text-button" hidden>Remove attachment</button>
+          <details id="ask-context" class="disclosure"><summary>Location or delivery details</summary>
+            <div class="field-grid">
+              <div><label for="ask-asset">Confirmed asset ID</label><input id="ask-asset" maxlength="160" placeholder="e.g. UNIT-A"></div>
+              <div><label for="ask-location">Confirmed room or zone</label><input id="ask-location" maxlength="160" placeholder="e.g. ROOM-405"></div>
+              <div><label for="ask-purpose">Check location for</label><select id="ask-purpose"><option value="installation">Final installation</option><option value="storage">Temporary storage</option></select></div>
+              <div><label for="ask-shipment">Compare with delivery</label><select id="ask-shipment"></select></div>
+            </div>
+            <p class="help">Use the item’s current location. Select a delivery to compare counts visible in your upload.</p>
+          </details>
+        </section>
+        <div class="form-actions">
+          <p id="ask-model-note" class="help"></p>
+          <button id="ask-settings" class="text-button" type="button" data-page="settings" hidden>Open Model Settings</button>
+          <p id="ask-form-error" class="field-error" role="alert" hidden></p>
+          <button id="ask-submit" type="submit" class="primary full" aria-describedby="ask-model-note">Ask Project</button>
+        </div>
+      </form>
+      <section id="ask-result" class="card result-panel" tabindex="-1" aria-label="Project answer" aria-live="polite">
+        <h2>Project answer</h2>
+        <div class="empty-state"><p>Choose a project and type a question or start with an example.</p></div>
+      </section>
+    </div>
   </section>
-  <section id="page-settings" class="page" hidden>
-    <div class="page-heading"><div><div class="eyebrow">OPTIONAL HOSTED MODEL</div><h1>Connect the model when you’re ready.</h1><p>The test data library works without a key. Ask project and photo analysis use the configured model.</p></div></div>
-    <section class="card settings-card"><div class="card-heading"><h2>AI configuration</h2><span id="settings-badge" class="tag"></span></div><form id="settings-form"><label for="model-provider">Provider</label><select id="model-provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select><label for="api-key">API key</label><input id="api-key" type="password" autocomplete="off" placeholder="Leave blank to keep an existing key"><p class="help">Kept in this local server's memory for this session. Never returned to the browser or written by this form to disk.</p><label for="model-id">Model ID</label><input id="model-id" placeholder="gemini-3.8-flash"><div class="action-row"><button type="button" class="quiet danger" id="clear-key">Clear session key</button><button class="primary" type="submit">Save configuration</button></div></form><div class="info-box">Saving configuration makes no API call. Asking a question sends the selected project records and any attached photo to the configured provider and may incur charges.</div><p class="help">For Gemini, paste your replacement key into GEMINI_API_KEY in this folder's ignored .env file. Keep SITE_CONTEXT_PROVIDER=gemini and SITE_CONTEXT_MODEL=gemini-3.8-flash. Restart the web server after editing it. Never share or commit your .env.</p></section>
+
+  <section id="page-library" class="page" aria-labelledby="library-title" hidden>
+    <header class="page-heading">
+      <h1 id="library-title">Test Data Library</h1>
+      <p>Browse sample records, run offline checks, or import your own project JSON.</p>
+    </header>
+    <div class="library-actions">
+      <section class="card">
+        <h2>Run offline checks</h2>
+        <p class="help">Use saved evidence to check the workflow without an API key.</p>
+        <button class="primary" id="evaluate">Run reserved test cases</button>
+        <p id="evaluation-error" class="field-error" role="alert" hidden></p>
+      </section>
+      <section class="card">
+        <h2>Import a project</h2>
+        <p class="help">Load a project JSON file to use in Final Check or Ask Project.</p>
+        <label class="button secondary" for="project-upload">Choose project JSON</label>
+        <input id="project-upload" class="visually-hidden" type="file" accept=".json,application/json" aria-describedby="import-message">
+        <p id="import-message" class="help" role="status" hidden></p>
+        <button id="import-placement" class="text-button" type="button" data-page="placement" hidden>Open in Final Check</button>
+        <button id="import-ask" class="text-button" type="button" data-page="ask" hidden>Open in Ask Project</button>
+      </section>
+      <section class="card" id="home-lab-card" hidden>
+        <h2>Test with your camera</h2>
+        <p class="help">Use household objects and printable labels to try correct placement, swapped units, and missing evidence.</p>
+        <a class="button secondary" href="/home-lab.html">Open home testing guide</a>
+      </section>
+    </div>
+    <section class="card" id="evaluation-card" tabindex="-1" aria-live="polite" hidden></section>
+    <header class="section-heading">
+      <h2>Sample projects</h2>
+      <p class="help">These projects, images, and conversations are synthetic. Offline checks measure workflow behavior. Camera tests measure how the model reads the submitted evidence.</p>
+    </header>
+    <div id="dataset-stats" class="stats-grid"></div>
+    <div id="project-library" class="project-library"></div>
   </section>
-  <footer>Site Context · Local test workbench <span>Evidence informs. A person approves.</span></footer>
+
+  <section id="page-settings" class="page" aria-labelledby="settings-title" hidden>
+    <header class="page-heading">
+      <h1 id="settings-title">Model Settings</h1>
+      <p>Connect a model to run Final Check and Ask Project. The Test Data Library works offline.</p>
+    </header>
+    <section class="card settings-card">
+      <div class="card-heading"><h2>Model connection</h2><span id="settings-badge" class="tag"></span></div>
+      <form id="settings-form">
+        <div class="field-grid">
+          <div><label for="model-provider">Provider</label><select id="model-provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic Claude</option></select></div>
+          <div><label for="model-id">Model ID</label><input id="model-id" placeholder="Use provider default"></div>
+        </div>
+        <label for="api-key">API key</label><input id="api-key" type="password" autocomplete="off" placeholder="Leave blank to keep a saved key" aria-describedby="key-help">
+        <p id="key-help" class="help">A key entered here stays in the running server’s memory until it stops. Saving these settings makes no API call.</p>
+        <div class="action-row"><button class="primary" type="submit">Save model settings</button><button type="button" class="quiet" id="clear-key">Clear session key</button></div>
+        <p id="settings-feedback" class="help" role="status" hidden></p>
+      </form>
+      <details class="disclosure"><summary>Load a key when the server starts</summary><p class="help">Copy <code>.env.example</code> to <code>.env</code>. Set <code>SITE_CONTEXT_PROVIDER</code> to <code>gemini</code>, <code>openai</code>, or <code>anthropic</code> and add the matching <code>GEMINI_API_KEY</code>, <code>OPENAI_API_KEY</code>, or <code>ANTHROPIC_API_KEY</code>. Set <code>SITE_CONTEXT_MODEL</code> to a model available to your account. Restart the server to apply the settings.</p></details>
+      <button id="settings-return" class="text-button" type="button" hidden></button>
+    </section>
+  </section>
+  <footer>Site Context · Local test workbench</footer>
 </main>
-<dialog id="source-dialog"><div class="dialog-heading"><h2 id="source-title">Source evidence</h2><button class="quiet" id="close-source" aria-label="Close source">✕</button></div><div id="source-body"></div></dialog>
-<script src="/app.js" defer></script>
-</body></html>
+<dialog id="source-dialog" aria-labelledby="source-title">
+  <div class="card-heading"><h2 id="source-title">Source evidence</h2><button class="quiet" id="close-source" aria-label="Close preview">✕</button></div>
+  <div id="source-body"></div>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

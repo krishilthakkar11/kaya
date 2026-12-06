@@ -25,6 +25,7 @@ class Answer(Record):
     status: Literal["supported", "mismatch", "conflict", "unknown", "needs_review"]
     claims: list[Claim] = Field(max_length=8)
     missing_information: list[str] = Field(max_length=8)
+    confidence: float = Field(default=0, ge=0, le=1)
 
 
 class AskRequest(Record):
@@ -37,6 +38,8 @@ class AskRequest(Record):
     shipment_id: str = Field(default="", max_length=160)
     image_base64: str = Field(default="", max_length=8_000_000)
     mime_type: Literal["image/png", "image/jpeg", "image/webp"] = "image/png"
+    video_base64: str = Field(default="", max_length=24_000_000, repr=False)
+    video_mime_type: Literal["video/mp4"] = "video/mp4"
 
 
 def retrieve(service, project_id, question, photo=None):
@@ -72,10 +75,11 @@ def retrieve(service, project_id, question, photo=None):
                 {"document_id": meeting.meeting_id,
                  "locator": f"/segments/{i}, {segment.start_seconds}-{segment.end_seconds}s"})
     if photo and photo.get("observation"):
-        add("unreviewed_photo_extraction", {"observation": photo["observation"],
+        video = photo.get("evidence_type") == "video" or bool(photo.get("video_path"))
+        add("unreviewed_video_extraction" if video else "unreviewed_photo_extraction", {"observation": photo["observation"],
             "visible_location_id": photo.get("visible_location_id"),
             "conditions": photo.get("conditions", []),
-            "warning": "AI extraction may be wrong. This photo does not prove complete delivery or internal condition."}, photo["observation"]["source"])
+            "warning": "AI extraction may be wrong. Visible evidence does not prove complete delivery or internal condition."}, photo["observation"]["source"])
 
     total = len(evidence)
     size = sum(len(e["text"]) for e in evidence)
@@ -101,7 +105,7 @@ def photo_checks(service, project_id, photo, asset_id, location_id, purpose, shi
         sources=[observed["source"]] if observed.get("source") else []
         missing=[]
         if not asset or ((photo or {}).get("placement_identity_ambiguous") and not asset_id):
-            missing.append("Please photograph one unit with its complete asset ID readable.")
+            missing.append("Show one unit with its complete asset ID readable.")
         if not location or ((photo or {}).get("placement_location_ambiguous") and not location_id):
             missing.append("Please include one readable current-room sign, or confirm the room yourself.")
         if missing:
@@ -121,11 +125,11 @@ def photo_checks(service, project_id, photo, asset_id, location_id, purpose, shi
             continue
         state = fact.status if fact and fact.confidence >= .85 else "unknown"
         status = {"matches": "observed_match", "mismatch": "mismatch"}.get(state, "unknown")
-        detail = fact.visual_evidence if fact else "The photo extraction did not establish this required condition."
+        detail = fact.visual_evidence if fact else "The submitted evidence did not establish this required condition."
         checks.append({"status": status, "requires_human_review": True,
             "confidence": fact.confidence if fact else 0,
             "findings": [{"code": "visual_requirement_"+state,
-                "message": f"Recorded requirement: {requirement.statement} Photo observation: {detail}",
+                "message": f"Recorded requirement: {requirement.statement} Visual observation: {detail}",
                 "summary": detail,
                 "sources": [requirement.source.model_dump(), obs.source.model_dump()]}]})
     if shipment_id:
@@ -135,7 +139,7 @@ def photo_checks(service, project_id, photo, asset_id, location_id, purpose, shi
     if asset and location:
         if asset_id and obs.item_id and engine.normalize(asset_id) != engine.normalize(obs.item_id):
             checks.append({"status": "needs_review", "requires_human_review": True, "findings": [{
-                "code": "asset_identity_conflict", "message": "The supplied asset ID differs from the photo extraction. Confirm identity before checking placement.", "sources": [obs.source.model_dump()]}]})
+                "code": "asset_identity_conflict", "message": "The supplied asset ID differs from the ID read from the upload. Confirm identity before checking placement.", "sources": [obs.source.model_dump()]}]})
         else:
             checks.append(service.placement(project_id, PlacementRequest(
                 asset_id=asset, purpose=purpose, observed_location_id=location,
@@ -157,6 +161,7 @@ def ask(service, project_id: str, question: str, photo=None, asset_id="", locati
     service.project(project_id)  # Validate scope before any API request.
     if photo and not photo.get("observation"):
         return {"status": "needs_review", "claims": [], "missing_information": [photo.get("message", "Retake the photo.")],
+                "confidence": 0, "next_action": "review_with_engineer", "metrics": photo.get("metrics"),
                 "requires_human_review": True, "photo": photo, "checks": []}
     evidence, retrieval = retrieve(service, project_id, question, photo)
     if asset_id or location_id or shipment_id:
@@ -182,18 +187,26 @@ def ask(service, project_id: str, question: str, photo=None, asset_id="", locati
         "Use missing_information only for concrete missing information, stated briefly in everyday language. "
         "status=supported means the specific claim is supported, not blanket approval. Use mismatch for demonstrated differences, conflict for disagreeing records, "
         "unknown when context cannot answer, needs_review for ambiguous evidence. No unsupported general construction advice. "
+        "Give a confidence score from 0 to 1 for the strength of the cited evidence. Use 0 when you cannot support the answer. "
         "If unknown, use empty claims and say what evidence is missing in missing_information. Partial answers must explicitly list missing context. "
         "Distinguish temporary storage from installation; ordered totals from shipment quantities; proposals from decisions; superseded statements from active ones. "
-        "Meeting decisions never silently override allocations. Flag their conflicts. Never claim delivery completeness or no defects from one photo. "
-        "Database requirements describe expected conditions, not current observations. Compare their statements against photo conditions when relevant. "
+        "Meeting decisions never silently override allocations. Flag their conflicts. Never claim delivery completeness or no defects from a photo or sampled video frames. "
+        "Database requirements describe expected conditions, not current observations. Compare their statements against visible conditions when relevant. "
         "If the relevant condition is not visible, cannot be measured against a reference or is uncertain, say cannot confirm; never assume it satisfies the requirement. "
-        "Respect deterministic_check outcomes; do not turn unknown or needs_review into a confirmed match. Photos are unreviewed model observations. "
+        "Respect deterministic_check outcomes; do not turn unknown or needs_review into a confirmed match. Image and video extractions are unreviewed model observations. "
         "A supplied room is a user observation, not camera localization. Destination labels do not establish current location. "
         "Do not identify, track or locate people. When records are missing say 'not found in supplied records', never 'never happened'. "
         "Do not use external knowledge or hidden files.\n" + json.dumps({
             "QUESTION": question, "USER_CONTEXT": {"asset_id": asset_id, "observed_location_id": location_id,
             "purpose": purpose, "shipment_id": shipment_id, "check_type": check_type}, "RETRIEVAL_COVERAGE": retrieval, "EVIDENCE": evidence}, ensure_ascii=False))
     answer, metrics = ai.model_request([{"type": "input_text", "text": prompt}], Answer)
+    metrics = {**metrics, "model_calls": 1}
+    extraction = photo.get("metrics") if photo else None
+    if extraction is not None:
+        metrics["model_calls"] += 1
+        for field in ("input_tokens", "output_tokens", "latency_seconds", "estimated_cost_usd"):
+            before, after = extraction.get(field), metrics.get(field)
+            metrics[field] = before + after if before is not None and after is not None else None
     index = {e["evidence_id"]: e for e in evidence}
     claims = []
     for claim in answer.claims:
@@ -202,7 +215,8 @@ def ask(service, project_id: str, question: str, photo=None, asset_id="", locati
             entry = index.get(cite.evidence_id)
             if entry is None or not cite.quote.strip() or cite.quote not in entry["text"]:
                 return {"status": "unknown", "claims": [], "checks": checks,
-                        "requires_human_review": True, "metrics": metrics, "retrieval": retrieval,
+                        "confidence": 0, "next_action": "review_with_engineer", "requires_human_review": True,
+                        "metrics": metrics, "retrieval": retrieval, "photo": photo,
                         "missing_information": ["The model returned an unverifiable citation. Rephrase the question or inspect the source records."]}
             citations.append({**cite.model_dump(), "source": entry["source"], "record_text": entry["text"]})
         claims.append({"statement": claim.statement, "citations": citations})
@@ -231,7 +245,11 @@ def ask(service, project_id: str, question: str, photo=None, asset_id="", locati
                 break
     if not retrieval["complete_project_context"]:
         missing.append("Only part of this large project was retrieved. Narrow the question using an asset, order or shipment ID.")
-    return {"status": status, "claims": claims, "missing_information": missing,
+    confidence = 0 if status in {"unknown", "needs_review", "conflict"} else min(
+        [answer.confidence, *(check.get("confidence", 0) for check in checks)]
+    )
+    return {"status": status, "claims": claims, "missing_information": missing, "confidence": confidence,
+            "next_action": "review_with_engineer" if confidence < engine.THRESHOLD or status == "mismatch" else "complete",
             "requires_human_review": True, "sample_data": service.project(project_id).sample_data,
             "project_id": project_id, "retrieval": retrieval, "metrics": metrics, "photo": photo, "checks": checks,
             "note": "Citations and quotes are validated against supplied records. Statement interpretation still requires review. This is not installation, receipt or safety approval."}

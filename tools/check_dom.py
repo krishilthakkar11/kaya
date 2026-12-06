@@ -15,7 +15,7 @@ class IDs(HTMLParser):
 
 parser=IDs()
 parser.feed((ROOT/"web/index.html").read_text(encoding="utf-8"))
-script=(ROOT/"web/app.js").read_text(encoding="utf-8")
+script="\n".join(path.read_text(encoding="utf-8") for path in sorted((ROOT/"web").rglob("*.js")))
 refs=set(re.findall(r"\$\('#([a-zA-Z0-9_-]+)'\)",script))
 # Result templates create these literal IDs after a request; validate them too.
 generated=set(re.findall(r'''\bid=["']([a-zA-Z0-9_-]+)["']''',script))

@@ -22,6 +22,7 @@ async def main():
     # The demonstration never uses a live key, even if one is set in the shell.
     env["OPENAI_API_KEY"] = ""
     env["GEMINI_API_KEY"] = ""
+    env["ANTHROPIC_API_KEY"] = ""
     env["SITE_CONTEXT_MODEL"] = ""
     env["SITE_CONTEXT_DB"] = str(ROOT / "runtime" / "demo.sqlite3")
     params = StdioServerParameters(command=sys.executable, args=[str(ROOT / "server.py")], cwd=str(ROOT), env=env)

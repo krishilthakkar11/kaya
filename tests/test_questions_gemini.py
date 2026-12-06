@@ -51,11 +51,24 @@ class GeminiTests(unittest.TestCase):
         self.assertEqual(result["visible_location_id"], "ROOM-2")
         self.assertEqual(result["observation"]["model"], "TEST-MODEL")
         self.assertEqual(result["metrics"]["input_tokens"], 110)
+        self.assertEqual(result["metrics"]["reported_model"], "gemini-3.8-flash")
         self.assertEqual(requests[0].url.host, "generativelanguage.googleapis.com")
         self.assertEqual(requests[0].url.path, "/v1beta/openai/chat/completions")
         sent = json.loads(requests[0].content)
         self.assertEqual(sent["response_format"]["type"], "json_schema")
         self.assertEqual(sent["messages"][1]["content"][1]["type"], "image_url")
+
+    def test_provider_server_error_gives_retry_guidance_without_exposing_provider_body(self):
+        def respond(request):
+            return httpx.Response(500, json={"error": {"message": "private response details"}})
+
+        def client(**kwargs):
+            return OpenAI(**kwargs, http_client=httpx.Client(transport=httpx.MockTransport(respond)))
+
+        with patch.dict(os.environ, {"SITE_CONTEXT_PROVIDER": "gemini", "GEMINI_API_KEY": "test-key-not-live", "SITE_CONTEXT_MODEL": "gemini-3.8-flash"}), patch.object(ai, "OpenAI", side_effect=client):
+            with self.assertRaisesRegex(ValueError, r"Gemini returned a server error \(HTTP 500\).*Retry") as error:
+                ai.inspect_photo(PNG, "image/png")
+        self.assertNotIn("private response details", str(error.exception))
 
 
 class QuestionTests(unittest.TestCase):
@@ -124,9 +137,9 @@ class QuestionTests(unittest.TestCase):
         checks = questions.photo_checks(self.service, "harbor-v1", photo, "", allocation.location_id, "installation", "")
         self.assertEqual(checks[0]["status"], "unknown")
 
-    def test_people_photo_stops_without_question_model_call(self):
+    def test_unusable_extraction_stops_without_question_model_call(self):
         with patch.object(ai, "model_request") as model:
-            result = questions.ask(self.service, "harbor-v1", "Is this correct?", photo={"message": "Retake without people."})
+            result = questions.ask(self.service, "harbor-v1", "Is this correct?", photo={"message": "Could not read the attachment."})
         model.assert_not_called()
         self.assertEqual(result["status"], "needs_review")
 
@@ -154,6 +167,39 @@ class QuestionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.app.post("/api/ask", {"project_id": "harbor-v1", "question": "Check delivery", "shipment_id": "FAKE", "image_base64": PNG})
             model.assert_not_called()
+
+    def test_video_question_extracts_frames_and_serves_the_cited_video(self):
+        clip = b"\x00\x00\x00\x18ftypisom"
+        payload = {"project_id": "harbor-v1", "question": "Which project?",
+                   "video_base64": base64.b64encode(clip).decode()}
+        self.app.root = Path(self.tmp.name)
+        frames = [("video at 0.000s", "image/jpeg", b"frame")]
+        facts = ai.PhotoFacts(model=None, item_id="P-01", visible_quantity=1,
+                              unit="each", quantity_basis="individual_items",
+                              possible_damage=[], confidence=.95, people_visible=True)
+        with patch.object(ai, "settings"), patch("web_app.placement_media.video_views", return_value=frames) as decoder, \
+                patch.object(ai, "model_request", side_effect=[(facts, {}), (self.answer(), {})]) as model:
+            result = self.app.post("/api/ask", payload)
+        decoder.assert_called_once_with(clip)
+        self.assertEqual(result["status"], "supported")
+        self.assertIn("data:image/jpeg;base64,", model.call_args_list[0].args[0][2]["image_url"])
+        self.assertIn("unreviewed_video_extraction", model.call_args_list[1].args[0][0]["text"])
+        source = result["photo"]["observation"]["source"]
+        self.assertEqual(source["locator"], "sampled video frames")
+        self.assertTrue(source["document_id"].endswith(".mp4"))
+        self.assertEqual(self.app.asset(source["document_id"]).read_bytes(), clip)
+        with self.assertRaisesRegex(ValueError, "one photo or one video"):
+            self.app.post("/api/ask", {**payload, "image_base64": PNG})
+
+    def test_ask_rejects_quicktime_uploads_before_calling_the_model(self):
+        clip = base64.b64encode(b"\x00\x00\x00\x14ftypqt  ").decode()
+        payload = {"project_id": "harbor-v1", "question": "Which project?", "video_base64": clip}
+        with patch.object(ai, "settings"), patch.object(ai, "model_request") as model:
+            with self.assertRaisesRegex(ValueError, "video/mp4"):
+                self.app.post("/api/ask", {**payload, "video_mime_type": "video/quicktime"})
+            with self.assertRaisesRegex(ValueError, "QuickTime MOV uploads"):
+                self.app.post("/api/ask", payload)
+        model.assert_not_called()
 
     def test_http_question_endpoint_returns_citations_and_hides_env(self):
         http = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(self.app))

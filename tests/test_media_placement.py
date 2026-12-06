@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from uuid import uuid4
 
 from site_context import ai, placement_media as media
 from site_context.models import DeliveryLookup, DeliveryReference
@@ -28,13 +29,16 @@ class PlacementMediaTests(unittest.TestCase):
         return media.View(**{**fields, **changes})
 
     def verify(self, views, project="home-lab-v1", raw=None, mime="image/png", follow_up_id=None, video_link=None,
-               purpose="installation", delivery_id=None):
+               purpose="installation", delivery_id=None, repeat_model=None):
+        model_name = repeat_model or f"mock-{uuid4().hex}"
+
         def extract(content, schema):
             self.assertNotIn(project, str(content))
             self.assertEqual(schema, media.Readings)
             self.assertEqual(sum(c["type"] == "input_image" for c in content), len(views))
-            return media.Readings(views=views, video_link=video_link), {"model":"mock"}
-        with patch.object(ai, "settings"), patch.object(media, "rotated_views", return_value=[]), patch.object(ai, "model_request", side_effect=extract):
+            return media.Readings(views=views, video_link=video_link), {"model": model_name}
+        with patch.object(ai, "settings"), patch.object(ai, "configuration", return_value={"provider": "gemini", "model": model_name}), \
+                patch.object(media, "rotated_views", return_value=[]), patch.object(ai, "model_request", side_effect=extract):
             return self.app.post("/api/verify-material-placement", {
                 "project_id":project, "purpose":purpose, "mime_type":mime,
                 "media_base64":base64.b64encode(raw or self.photo).decode(), "follow_up_id":follow_up_id,
@@ -121,11 +125,65 @@ class PlacementMediaTests(unittest.TestCase):
                               ({"asset":"UNITA"}, "asset_uncertain"), ({"room":"ROOM-305"}, "wrong_location"),
                               ({"room":"R00M-405"}, "room_unlisted"),
                               ({"confidence":.5}, "pair_unverified"), ({"linked":False}, "pair_unverified"),
-                              ({"ambiguous":True}, "ambiguous_evidence"), ({"people_visible":True}, "people_visible")]:
+                              ({"ambiguous":True}, "ambiguous_evidence")]:
             with self.subTest(changes=changes):
                 result = self.verify([self.reading(**changes)])
                 self.assertEqual(result["findings"][0]["code"], code)
                 self.assertTrue(result["requires_human_review"])
+
+    def test_incidental_people_do_not_change_placement_evidence(self):
+        for changes, expected_code in [
+            ({}, "location_matches"),
+            ({"asset":None}, "asset_unreadable"),
+            ({"room":"ROOM-305"}, "wrong_location"),
+        ]:
+            with self.subTest(changes=changes):
+                result = self.verify([self.reading(**changes, people_visible=True)])
+                self.assertEqual(result["findings"][0]["code"], expected_code)
+                if "asset" in changes:
+                    self.assertEqual(result["observed_room_label"], "ROOM-405")
+
+    def test_legible_correction_uses_current_identifier_and_keeps_a_separate_note(self):
+        for corrected, status in [("ROOM-406", "mismatch"), ("ROOM-405", "observed_match")]:
+            with self.subTest(corrected=corrected):
+                result = self.verify([self.reading(
+                    room="ROOM-4056", room_correction={"corrected_id": corrected},
+                    model_corrected=True, printed_assignment_corrected=True,
+                )])
+                self.assertEqual(result["observed_location_id"], corrected)
+                self.assertEqual(result["status"], status)
+                self.assertEqual(result["next_action"], "complete")
+                self.assertEqual(
+                    [(note["field"], note["corrected_id"]) for note in result["label_corrections"]],
+                    [("room_sign", corrected), ("model", None), ("printed_assignment", None)],
+                )
+                self.assertEqual(result["label_corrections"][0]["source"]["locator"], "submitted photo")
+
+    def test_unreadable_correction_does_not_use_old_print(self):
+        result = self.verify([self.reading(room_correction={"corrected_id": None})])
+        self.assertEqual(result["next_action"], "provide_evidence")
+        self.assertNotIn("observed_room_label", result)
+        self.assertIn("replacement is unclear", result["findings"][0]["message"])
+        self.assertIsNone(result["label_corrections"][0]["corrected_id"])
+
+    def test_visible_asset_id_correction_is_compared_using_the_new_id(self):
+        result = self.verify([self.reading(asset_correction={"corrected_id": "UNIT-B"})])
+        self.assertEqual(result["asset_id"], "UNIT-B")
+        self.assertEqual(result["status"], "mismatch")
+        self.assertEqual(result["next_action"], "complete")
+        self.assertEqual(result["label_corrections"][0]["field"], "asset_id")
+
+    def test_retry_accepts_the_original_upload_after_legacy_people_rejection(self):
+        token = "c" * 32
+        request = media.MediaPlacementRequest(project_id="home-lab-v1", mime_type="image/png",
+                                              media_base64=base64.b64encode(self.photo).decode())
+        digest, _ = media.evidence_views(request)
+        self.app.service.store.put("placement_evidence_request", token, {
+            "project_id": request.project_id, "purpose": request.purpose, "digest": digest,
+            "reason": "A person is visible in the evidence.",
+        })
+        report = self.verify([self.reading(people_visible=True)], follow_up_id=token)
+        self.assertEqual(report["status"], "observed_match")
 
     def test_room_sign_label_is_resolved_independently_of_expected_assignment(self):
         for label in ["405", "CURRENT ROOM 405", "Room 405", "room-405"]:
@@ -159,38 +217,17 @@ class PlacementMediaTests(unittest.TestCase):
                 self.assertEqual(result["expected_location_id"], "ROOM-405")
                 self.assertNotIn("follow_up_id", result)
 
-    def test_mismatch_guidance_uses_the_location_labels_and_assignment(self):
-        for room, direction in [("CURRENT ROOM 406", "1 lower"), ("ROOM-402", "3 higher"),
-                                ("ROOM-305", "100 higher"), ("LOADING BAY", None)]:
+    def test_mismatch_guidance_names_the_assigned_location_without_room_arithmetic(self):
+        for room in ("CURRENT ROOM 406", "ROOM-402", "ROOM-305", "LOADING BAY"):
             with self.subTest(room=room):
                 result = self.verify([self.reading(room=room)])
-                guidance = result["placement_guidance"]
-                self.assertIn("posted signs for ROOM-405 before installing", guidance)
-                if direction:
-                    self.assertIn(f"The assigned location number is {direction}.", guidance)
-                else:
-                    self.assertNotIn("location number", guidance)
+                self.assertEqual(result["placement_guidance"],
+                                 "Check the site plan or posted signs for ROOM-405 before installing the asset.")
         storage = self.verify([self.reading(asset="P-0101", room="ROOM-405")], project="harbor-v1", purpose="storage")
         self.assertIn("posted signs for ZONE-B before storing", storage["placement_guidance"])
         for project, room in [("home-lab-v1", "ROOM-405"), ("home-lab-v1", None),
                               ("home-lab-conflict-v1", "ROOM-305")]:
             self.assertNotIn("placement_guidance", self.verify([self.reading(room=room)], project=project))
-
-    def test_guidance_for_qualified_and_alphanumeric_locations(self):
-        for observed, assigned, difference in [
-            ("WEST-L2-ROOM-407A", "WEST-L2-ROOM-405A", "2 lower"),
-            ("ZONE-01", "ZONE-03", "2 higher"),
-            ("EAST-L2-ROOM-406", "WEST-L2-ROOM-405", None),
-            ("WEST-L3-ROOM-406", "WEST-L2-ROOM-405", None),
-            ("ROOM-405B", "ROOM-405A", None),
-        ]:
-            with self.subTest(observed=observed, assigned=assigned):
-                guidance = media.placement_guidance(observed, assigned, "installation")
-                self.assertIn(f"posted signs for {assigned}", guidance)
-                if difference:
-                    self.assertIn(difference, guidance)
-                else:
-                    self.assertNotIn("location number", guidance)
 
     def test_asset_case_variants_share_one_unique_project_id(self):
         result = self.verify([self.reading(asset="Unit-A", room="405")])
@@ -248,6 +285,79 @@ class PlacementMediaTests(unittest.TestCase):
         views[0].asset_id = "CHILLER-018"
         self.assertEqual(media.compare(self.app.service,project,"installation",views,sources)["status"],"needs_review")
 
+    def test_quicktime_clip_is_rejected_before_frame_extraction(self):
+        raw = b"\x00\x00\x00\x14ftypqt  "
+        with patch.object(media, "video_views") as decoder:
+            with self.assertRaisesRegex(ValueError, "video/mp4"):
+                self.verify([], raw=raw, mime="video/quicktime")
+            with self.assertRaisesRegex(ValueError, "QuickTime MOV uploads"):
+                self.verify([], raw=raw, mime="video/mp4")
+        decoder.assert_not_called()
+
+    def test_video_with_conflicting_registered_room_sign_is_rejected_without_a_visual_link(self):
+        frames = [(f"video at {i}.000s", "image/jpeg", self.photo) for i in range(3)]
+        raw = b"\x00\x00\x00\x18ftypisom"
+        views = [
+            self.reading(0, asset=None, room="ROOM-405", linked=False),
+            self.reading(1, asset=None, room=None, linked=False),
+            self.reading(2, asset="UNIT-B", room=None, linked=False),
+        ]
+        with patch.object(media, "video_views", return_value=frames):
+            for link in (None, media.VideoLink(asset_frame=2, room_frame=0, confidence=.49)):
+                with self.subTest(link=link):
+                    result = self.verify(views, raw=raw, mime="video/mp4", video_link=link)
+                    self.assertEqual((result["status"], result["next_action"]), ("mismatch", "complete"))
+                    self.assertEqual(result["asset_id"], "UNIT-B")
+                    self.assertEqual(result["observed_room_label"], "ROOM-405")
+                    self.assertEqual(result["expected_location_id"], "ROOM-305")
+                    self.assertFalse(result["room_link_verified"])
+                    self.assertNotIn("observed_location_id", result)
+                    self.assertNotIn("follow_up_id", result)
+            matching = self.verify([*views[:2], self.reading(2, room=None, linked=False)], raw=raw, mime="video/mp4")
+            self.assertEqual(matching["next_action"], "provide_evidence")
+            self.assertEqual(matching["findings"][0]["code"], "pair_unverified")
+
+    def test_repeat_video_uses_saved_readings_but_checks_the_selected_assignment(self):
+        frames = [(f"video at {i}.000s", "image/jpeg", self.photo) for i in range(2)]
+        raw = b"\x00\x00\x00\x18ftypisom-repeat-test"
+        settings = {"raw": raw, "mime": "video/mp4", "repeat_model": "mock-repeat"}
+        views = [self.reading(0, asset=None, linked=False),
+                 self.reading(1, asset="UNIT-B", room=None, linked=False)]
+        with patch.object(media, "video_views", return_value=frames) as decoder:
+            first = self.verify(views, **settings)
+            second = self.verify([], **settings)
+            changed = self.verify([], project="home-lab-changed-v2", **settings)
+            follow_up = self.verify([], project="home-lab-changed-v2", follow_up_id=changed["follow_up_id"], **settings)
+        decoder.assert_called_once_with(raw)
+        self.assertEqual(first["status"], "mismatch")
+        self.assertEqual(second["findings"], first["findings"])
+        self.assertEqual(second["examined_views"], first["examined_views"])
+        self.assertEqual(second["metrics"]["model_calls"], 0)
+        self.assertTrue(second["metrics"]["readings_reused"])
+        self.assertEqual(changed["expected_location_id"], "ROOM-405")
+        self.assertEqual(changed["next_action"], "provide_evidence")
+        self.assertEqual(follow_up["findings"], changed["findings"])
+        self.assertEqual(follow_up["next_action"], "provide_evidence")
+
+    def test_repeated_clear_readings_of_an_unlisted_room_can_reject_a_mismatch(self):
+        frames = [(f"video at {i}.000s", "image/jpeg", self.photo) for i in range(3)]
+        raw = b"\x00\x00\x00\x18ftypisom"
+        room = {"room": "ROOM-406", "room_correction": {"corrected_id": "ROOM-406"}}
+        views = [
+            self.reading(0, asset=None, linked=False, **room),
+            self.reading(1, asset=None, linked=False, **room),
+            self.reading(2, room=None, linked=False),
+        ]
+        with patch.object(media, "video_views", return_value=frames):
+            rejected = self.verify(views, raw=raw, mime="video/mp4")
+            uncertain = self.verify([views[0], views[1].model_copy(update={"confidence": .5}), views[2]],
+                                    raw=raw, mime="video/mp4")
+        self.assertEqual((rejected["status"], rejected["next_action"]), ("mismatch", "complete"))
+        self.assertEqual((rejected["observed_room_label"], rejected["expected_location_id"]), ("ROOM-406", "ROOM-405"))
+        self.assertFalse(rejected["room_link_verified"])
+        self.assertEqual(rejected["label_corrections"][0]["corrected_id"], "ROOM-406")
+        self.assertEqual(uncertain["findings"][0]["code"], "pair_unverified")
+
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "video decoder unavailable")
     def test_real_clip_requires_visual_link_between_separate_views(self):
         clip = Path(self.temp.name) / "test.mp4"
@@ -266,8 +376,10 @@ class PlacementMediaTests(unittest.TestCase):
         self.assertEqual(result["observed_room_label"], "406")
         self.assertNotIn("observed_location_id", result)
         link = media.VideoLink(asset_frame=0, room_frame=3, confidence=.94)
-        correct = self.verify([self.reading(i, asset=None) if i % 2 else self.reading(i, room=None)
-                               for i in range(4)], raw=raw, mime="video/mp4", video_link=link)
+        correct = self.verify([
+            self.reading(0, room=None), self.reading(1, asset=None, room=None, people_visible=True),
+            self.reading(2, room=None), self.reading(3, asset=None),
+        ], raw=raw, mime="video/mp4", video_link=link)
         self.assertEqual(correct["status"], "observed_match")
         linked = self.verify(separate, raw=raw, mime="video/mp4", video_link=link)
         self.assertEqual(linked["status"], "mismatch")

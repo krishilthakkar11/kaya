@@ -10,6 +10,7 @@ import os
 import re
 import secrets
 import socket
+import tempfile
 import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -54,29 +55,38 @@ class Workbench:
         if path=="/api/evaluate": return self.dataset.evaluate()
         if path=="/api/settings":
             provider=body.get("provider", "gemini")
-            if provider not in {"gemini","openai"}: raise ValueError("Choose Gemini or OpenAI.")
+            if provider not in ai.PROVIDER_KEYS: raise ValueError("Choose Gemini, OpenAI, or Anthropic Claude.")
             model=body.get("model","").strip()
             if len(model)>100 or not re.fullmatch(r"[A-Za-z0-9._:-]*",model): raise ValueError("Invalid model ID.")
-            variable="GEMINI_API_KEY" if provider=="gemini" else "OPENAI_API_KEY"
+            variable=ai.PROVIDER_KEYS[provider]
             if body.get("clear_key"): os.environ.pop(variable,None)
             if body.get("api_key"):
                 key=body["api_key"].strip()
                 if len(key)>1000 or any(ch.isspace() for ch in key): raise ValueError("Invalid API key format.")
                 os.environ[variable]=key
             os.environ["SITE_CONTEXT_PROVIDER"]=provider
-            os.environ["SITE_CONTEXT_MODEL"]=model
+            os.environ["SITE_CONTEXT_MODEL"]=model or (ai.DEFAULT_MODELS["anthropic"] if provider=="anthropic" else "")
             return self.settings()
         if path=="/api/ask":
             request=questions.AskRequest.model_validate(body)
             if not request.question.strip(): raise ValueError("Enter a project question.")
             service.project(request.project_id)
-            # Fail on bad shipment IDs before spending tokens on an image.
+            if request.image_base64 and request.video_base64:
+                raise ValueError("Attach one photo or one video per question.")
+            # Fail on bad shipment IDs before spending tokens on an upload.
             if request.shipment_id and request.shipment_id not in {s.shipment_id for s in service.project(request.project_id).shipments}:
                 raise ValueError("Unknown shipment for this project.")
-            requirements=[r.model_dump() for r in service.requirements(request.project_id)]
-            photo=self.inspect_and_save(request.image_base64,request.mime_type,requirements) if request.image_base64 else None
-            return service.run("ask_project",lambda:questions.ask(service,request.project_id,request.question,photo,
-                request.asset_id,request.location_id,request.purpose,request.shipment_id,request.check_type))
+            def answer():
+                requirements = [r.model_dump() for r in service.requirements(request.project_id)]
+                photo = None
+                if request.video_base64:
+                    photo = self.inspect_and_save_video(request.video_base64, requirements)
+                elif request.image_base64:
+                    photo = self.inspect_and_save(request.image_base64, request.mime_type, requirements)
+                return questions.ask(service, request.project_id, request.question, photo,
+                                     request.asset_id, request.location_id, request.purpose, request.shipment_id, request.check_type)
+
+            return service.run("ask_project", answer)
         if path=="/api/project":
             project=Project.model_validate(body["project"])
             return service.run("import_project",lambda:service.import_project(project))
@@ -107,13 +117,35 @@ class Workbench:
         if result.get("observation"):
             raw=base64.b64decode(image_base64,validate=True)
             extension={"image/png":".png","image/jpeg":".jpg","image/webp":".webp"}[mime_type]
-            relative="runtime/uploads/"+hashlib.sha256(raw).hexdigest()+extension
-            path=self.root/relative
-            path.parent.mkdir(parents=True,exist_ok=True)
-            path.write_bytes(raw)
-            result["observation"]["source"]={"document_id":relative,"locator":"whole submitted photo"}
-            result["image_path"]=relative
+            self.save_observation_media(result, raw, hashlib.sha256(raw).hexdigest(), extension,
+                                        "whole submitted photo", "image_path")
         return result
+
+    def inspect_and_save_video(self, video_base64, requirements):
+        ai.settings()
+        raw = placement_media.decode_evidence(video_base64, "video/mp4")
+        frames = placement_media.video_views(raw)
+        digest = hashlib.sha256(raw).hexdigest()
+        result = self.service.run("inspect_video", lambda: ai.inspect_video_frames(frames, digest, requirements))
+        if result.get("observation"):
+            self.save_observation_media(result, raw, digest, ".mp4", "sampled video frames", "video_path")
+        return result
+
+    def save_observation_media(self, result, raw, digest, extension, locator, path_key):
+        relative = f"runtime/uploads/{digest}{extension}"
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.is_file():
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+                temporary = Path(temp.name)
+                try:
+                    temp.write(raw)
+                    temp.close()
+                    temporary.replace(path)
+                finally:
+                    temporary.unlink(missing_ok=True)
+        result["observation"]["source"] = {"document_id": relative, "locator": locator}
+        result[path_key] = relative
 
     def asset(self,relative):
         path=(self.root/relative).resolve()
@@ -121,7 +153,7 @@ class Workbench:
                 self.root/"dataset/audio",self.root/"dataset/projects",self.root/"dataset/meetings",self.root/"runtime/uploads",self.root/"samples"]
         if not any(path.is_relative_to(p.resolve()) for p in public): raise ValueError("This file is not a public test asset.")
         if not path.is_file(): raise FileNotFoundError("Source asset not found.")
-        if path.suffix.lower() not in {".html",".js",".css",".json",".png",".jpg",".webp",".pdf",".wav",".svg"}:
+        if path.suffix.lower() not in {".html",".js",".css",".json",".png",".jpg",".webp",".pdf",".wav",".mp4",".mov",".svg"}:
             raise ValueError("Unsupported asset type.")
         return path
 
@@ -161,7 +193,7 @@ def handler_for(app):
                 raw=asset.read_bytes()
                 mime=mimetypes.guess_type(str(asset))[0] or "application/octet-stream"
                 byte_range=self.headers.get("Range")
-                if byte_range and asset.suffix.lower() in {".wav",".pdf"}:
+                if byte_range and asset.suffix.lower() in {".wav",".pdf",".mp4",".mov"}:
                     match=re.fullmatch(r"bytes=(\d+)-(\d*)",byte_range)
                     if not match: return self.send(416,b"",mime,{"Content-Range":f"bytes */{len(raw)}"})
                     first=int(match[1]); last=min(int(match[2]) if match[2] else len(raw)-1,len(raw)-1)

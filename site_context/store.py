@@ -33,10 +33,23 @@ class Store:
         return True
 
     def get(self, kind: str, record_id: str) -> dict:
+        body = self.find(kind, record_id)
+        if body is None:
+            raise ValueError(f"Unknown {kind} ID: {record_id}")
+        return body
+
+    def find(self, kind: str, record_id: str) -> dict | None:
         with self.connect() as db:
             row = db.execute("SELECT body FROM records WHERE kind=? AND id=?", (kind, record_id)).fetchone()
-        if row is None:
-            raise ValueError(f"Unknown {kind} ID: {record_id}")
+        return json.loads(row[0]) if row else None
+
+    def remember(self, kind: str, record_id: str, body: dict) -> dict:
+        """Keep the first successful reading even if two workers finish concurrently."""
+        encoded = json.dumps(body, sort_keys=True, ensure_ascii=False)
+        digest = hashlib.sha256(encoded.encode()).hexdigest()
+        with self.connect() as db:
+            db.execute("INSERT OR IGNORE INTO records VALUES (?,?,?,?)", (kind, record_id, encoded, digest))
+            row = db.execute("SELECT body FROM records WHERE kind=? AND id=?", (kind, record_id)).fetchone()
         return json.loads(row[0])
 
     def all(self, kind: str) -> list[dict]:

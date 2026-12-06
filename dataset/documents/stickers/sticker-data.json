@@ -1,0 +1,306 @@
+{
+  "synthetic": true,
+  "equipment_sticker_size_mm": [
+    60,
+    40
+  ],
+  "label_print_scale_percent": 100,
+  "projects": [
+    {
+      "project_id": "harbor-v1",
+      "project_name": "Harbor Data Centre",
+      "project_record": "dataset/projects/harbor.json",
+      "order_id": "DEMO-PO-001",
+      "file": "harbor-v1-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "Harborline Pump Systems",
+          "model": "DEMO-PUMP-01",
+          "serial_number": "HLP-P-0101-024",
+          "asset_id": "P-0101",
+          "barcode_type": "Code 128",
+          "barcode_value": "P-0101",
+          "assigned_locations": {
+            "storage": "ZONE-B",
+            "installation": "ROOM-405"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-405",
+        "ZONE-B",
+        "ZONE-C"
+      ]
+    },
+    {
+      "project_id": "cedar-v1",
+      "project_name": "Cedar Hospital",
+      "project_record": "dataset/projects/cedar.json",
+      "order_id": "DEMO-PO-002",
+      "file": "cedar-v1-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "CedarFlow Equipment",
+          "model": "DEMO-PUMP-02",
+          "serial_number": "CFE-P-0201-024",
+          "asset_id": "P-0201",
+          "barcode_type": "Code 128",
+          "barcode_value": "P-0201",
+          "assigned_locations": {
+            "storage": "ZONE-B",
+            "installation": "ROOM-405"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-405",
+        "ZONE-B",
+        "ZONE-C"
+      ]
+    },
+    {
+      "project_id": "meridian-v1",
+      "project_name": "Meridian Campus",
+      "project_record": "dataset/projects/meridian.json",
+      "order_id": "DEMO-PO-003",
+      "file": "meridian-v1-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "Meridian Fluid Systems",
+          "model": "DEMO-PUMP-03",
+          "serial_number": "MFS-P-0301-024",
+          "asset_id": "P-0301",
+          "barcode_type": "Code 128",
+          "barcode_value": "P-0301",
+          "assigned_locations": {
+            "storage": "ZONE-B",
+            "installation": "ROOM-405"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-405",
+        "ZONE-B",
+        "ZONE-C"
+      ]
+    },
+    {
+      "project_id": "ridge-v1",
+      "project_name": "Ridge Utilities",
+      "project_record": "dataset/projects/ridge.json",
+      "order_id": "DEMO-PO-004",
+      "file": "ridge-v1-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "Ridgefield Pump Works",
+          "model": "DEMO-PUMP-04",
+          "serial_number": "RPW-P-0401-024",
+          "asset_id": "P-0401",
+          "barcode_type": "Code 128",
+          "barcode_value": "P-0401",
+          "assigned_locations": {
+            "storage": "ZONE-B",
+            "installation": "ROOM-405"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-405",
+        "ZONE-B",
+        "ZONE-C"
+      ]
+    },
+    {
+      "project_id": "atlas-v1",
+      "project_name": "Atlas Research Facility",
+      "project_record": "dataset/projects/atlas.json",
+      "order_id": "DEMO-PO-005",
+      "file": "atlas-v1-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "Atlas Trial Equipment",
+          "model": "DEMO-PUMP-05",
+          "serial_number": "ATE-P-0501-024",
+          "asset_id": "P-0501",
+          "barcode_type": "Code 128",
+          "barcode_value": "P-0501",
+          "assigned_locations": {
+            "storage": "ZONE-B",
+            "installation": "ROOM-405"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-405",
+        "ZONE-B",
+        "ZONE-C"
+      ]
+    },
+    {
+      "project_id": "quay-v1",
+      "project_name": "Quay Commercial Build",
+      "project_record": "dataset/projects/quay.json",
+      "order_id": "DEMO-PO-006",
+      "file": "quay-v1-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "Quay Industrial Pumps",
+          "model": "DEMO-PUMP-06",
+          "serial_number": "QIP-P-0601-024",
+          "asset_id": "P-0601",
+          "barcode_type": "Code 128",
+          "barcode_value": "P-0601",
+          "assigned_locations": {
+            "storage": "ZONE-B",
+            "installation": "ROOM-405"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-405",
+        "ZONE-B",
+        "ZONE-C"
+      ]
+    },
+    {
+      "project_id": "home-lab-v1",
+      "project_name": "Home lab - original allocations",
+      "project_record": "dataset/projects/home-lab-v1.json",
+      "order_id": "DEMO-HOME-PO-001",
+      "file": "home-lab-v1-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "Northstar Demo Equipment",
+          "model": "DEMO-PUMP",
+          "serial_number": "NDE-UNIT-A-024",
+          "asset_id": "UNIT-A",
+          "barcode_type": "Code 128",
+          "barcode_value": "UNIT-A",
+          "assigned_locations": {
+            "installation": "ROOM-405"
+          }
+        },
+        {
+          "company": "Northstar Demo Equipment",
+          "model": "DEMO-PUMP",
+          "serial_number": "NDE-UNIT-B-024",
+          "asset_id": "UNIT-B",
+          "barcode_type": "Code 128",
+          "barcode_value": "UNIT-B",
+          "assigned_locations": {
+            "installation": "ROOM-305"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-305",
+        "ROOM-405"
+      ]
+    },
+    {
+      "project_id": "home-lab-changed-v2",
+      "project_name": "Home lab - changed allocations",
+      "project_record": "dataset/projects/home-lab-changed-v2.json",
+      "order_id": "DEMO-HOME-PO-001",
+      "file": "home-lab-changed-v2-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "Northstar Demo Equipment",
+          "model": "DEMO-PUMP",
+          "serial_number": "NDE-UNIT-A-024",
+          "asset_id": "UNIT-A",
+          "barcode_type": "Code 128",
+          "barcode_value": "UNIT-A",
+          "assigned_locations": {
+            "installation": "ROOM-305"
+          }
+        },
+        {
+          "company": "Northstar Demo Equipment",
+          "model": "DEMO-PUMP",
+          "serial_number": "NDE-UNIT-B-024",
+          "asset_id": "UNIT-B",
+          "barcode_type": "Code 128",
+          "barcode_value": "UNIT-B",
+          "assigned_locations": {
+            "installation": "ROOM-405"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-305",
+        "ROOM-405"
+      ]
+    },
+    {
+      "project_id": "home-lab-conflict-v1",
+      "project_name": "Home lab - conflicting instruction",
+      "project_record": "dataset/projects/home-lab-conflict-v1.json",
+      "order_id": "DEMO-HOME-PO-001",
+      "file": "home-lab-conflict-v1-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "Northstar Demo Equipment",
+          "model": "DEMO-PUMP",
+          "serial_number": "NDE-UNIT-A-024",
+          "asset_id": "UNIT-A",
+          "barcode_type": "Code 128",
+          "barcode_value": "UNIT-A",
+          "assigned_locations": {
+            "installation": "ROOM-405"
+          }
+        },
+        {
+          "company": "Northstar Demo Equipment",
+          "model": "DEMO-PUMP",
+          "serial_number": "NDE-UNIT-B-024",
+          "asset_id": "UNIT-B",
+          "barcode_type": "Code 128",
+          "barcode_value": "UNIT-B",
+          "assigned_locations": {
+            "installation": "ROOM-305"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-305",
+        "ROOM-405"
+      ]
+    },
+    {
+      "project_id": "home-lab-proposal-v1",
+      "project_name": "Home lab - suggestion only",
+      "project_record": "dataset/projects/home-lab-proposal-v1.json",
+      "order_id": "DEMO-HOME-PO-001",
+      "file": "home-lab-proposal-v1-sticker-sheet.pdf",
+      "stickers": [
+        {
+          "company": "Northstar Demo Equipment",
+          "model": "DEMO-PUMP",
+          "serial_number": "NDE-UNIT-A-024",
+          "asset_id": "UNIT-A",
+          "barcode_type": "Code 128",
+          "barcode_value": "UNIT-A",
+          "assigned_locations": {
+            "installation": "ROOM-405"
+          }
+        },
+        {
+          "company": "Northstar Demo Equipment",
+          "model": "DEMO-PUMP",
+          "serial_number": "NDE-UNIT-B-024",
+          "asset_id": "UNIT-B",
+          "barcode_type": "Code 128",
+          "barcode_value": "UNIT-B",
+          "assigned_locations": {
+            "installation": "ROOM-305"
+          }
+        }
+      ],
+      "room_and_zone_markers": [
+        "ROOM-305",
+        "ROOM-405"
+      ]
+    }
+  ]
+}
