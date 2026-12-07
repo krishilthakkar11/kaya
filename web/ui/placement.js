@@ -12,8 +12,14 @@ export function syncPlacement() {
   const busy=$('#placement-result').hasAttribute('aria-busy');
   $('#placement-upload').hidden=placementFinished;
   $('#placement-actions').hidden=placementFinished;
-  $('#placement-submit').disabled=busy || !state.settings.configured || !!placementDraft?.error || $('#project-upload').disabled;
-  $('#placement-submit').textContent=busy ? 'Checking placement…' : placementFollowUp ? 'Check follow-up evidence' : 'Run Final Check';
+  $('#placement-submit').disabled=busy || !state.settings.configured || !placementDraft || !!placementDraft.error;
+  $('#placement-submit').textContent=busy ? 'Checking placement…' : placementFollowUp ? 'Check follow-up evidence'
+    : 'Run Final Check';
+  const providerName = {gemini:'Gemini',openai:'OpenAI',anthropic:'Claude'}[state.settings.provider] || 'the configured model';
+  $('#placement-model').textContent=state.settings.configured
+    ? `Checking sends the photo or sampled video frames to ${providerName}. API charges may apply.`
+    : 'Connect a model to run Final Check. You can still preview your upload.';
+  $('#placement-settings').hidden=state.settings.configured;
   $('#placement-new').hidden=!placementEvidence;
   $('#placement-clear').hidden=!placementDraft;
   $('#placement-file-label').textContent=placementDraft ? 'Replace selected file'
@@ -58,25 +64,19 @@ export async function verifyPlacement(event) {
   event.preventDefault();
   const form=$('#placement-form');
   const button=$('#placement-submit');
-  if (!state.settings.configured || button.disabled || placementFinished) return;
-  if (!placementDraft) {
-    message('#placement-file-error','Choose a photo or video to run this check.');
-    $('#placement-file').focus();
-    return;
-  }
+  if (button.disabled || placementFinished) return;
   const evidence=placementDraft;
   const target=$('#placement-result');
-  const project_id=$('#placement-project').value;
-  const purpose=$('#placement-purpose').value;
   setBusy(form,true);
   button.textContent='Checking placement…';
   target.setAttribute('aria-busy','true');
   const previousReport=document.createDocumentFragment();
   previousReport.append(...target.childNodes);
-  target.innerHTML='<h2><span class="step-number">3</span>Review the result</h2><div class="pending-state" role="status"><strong>Checking placement…</strong><p>Reading the asset tag and room sign, then looking up the assignment.</p></div>';
+  target.innerHTML='<h2>Placement result</h2><div class="pending-state" role="status"><strong>Checking placement…</strong></div>';
   try {
     const report=await api('/api/verify-material-placement',{
-      project_id, purpose, mime_type:evidence.type, media_base64:await readEvidence(evidence), follow_up_id:placementFollowUp
+      project_id:state.demo_project_id, purpose:'installation',
+      mime_type:evidence.type, media_base64:await readEvidence(evidence), follow_up_id:placementFollowUp
     });
     const digest=report.examined_views?.[0]?.document_id;
     if (digest) rememberSubmittedMedia(digest, evidence);

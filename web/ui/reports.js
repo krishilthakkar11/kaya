@@ -18,7 +18,7 @@ export function renderResult(result, target) {
     : result.placement_guidance || result.message || (result.next_action === 'review_with_engineer'
       ? 'Review the cited evidence with the project engineer.' : placement && status === 'observed_match'
         ? 'The room in the evidence matches the saved assignment.' : '');
-  const heading = placement ? '<span class="step-number">3</span>Review the result' : 'Verification check';
+  const heading = placement ? 'Placement result' : 'Verification check';
   let html=`<div class="card-heading"><h2>${heading}</h2><button class="quiet export-result">Export JSON</button></div>
     <div class="result-banner ${klass}"><strong>${esc(title)}</strong>${guidance ? `<p>${esc(guidance)}</p>` : ''}</div>`;
   if (placement) html+=placementComparison(result);
@@ -59,15 +59,14 @@ function renderLabelCorrections(corrections) {
 }
 function placementComparison(report) {
   const observed = report.observed_location_id || report.observed_room_label;
-  const project = $('#placement-project').selectedOptions[0]?.textContent;
-  const purpose = $('#placement-purpose').selectedOptions[0]?.textContent;
+  const project = $('#placement-form [data-demo-project]').textContent;
   const candidates = [
     ['asset IDs',report.asset_candidates],['room IDs',report.room_candidates]
   ].filter(([, ids])=>ids?.length);
   const labels = [
     [report.observed_asset_label,report.asset_id],[report.observed_room_label,report.observed_location_id]
   ].filter(([read,matched])=>read && matched && read!==matched);
-  return `<p class="result-context">${esc(project)} · ${esc(purpose)}</p>
+  return `<p class="result-context">${esc(project)} · Final installation</p>
     <dl class="comparison">
       <div><dt>Asset ID</dt><dd>${esc(report.asset_id || report.observed_asset_label || 'Unconfirmed')}</dd></div>
       <div><dt>Room in evidence</dt><dd>${esc(observed || 'Unconfirmed')}</dd></div>

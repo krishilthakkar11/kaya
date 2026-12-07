@@ -27,6 +27,7 @@ from site_context.service import SiteService
 from site_context.store import Store
 
 ROOT=Path(__file__).resolve().parent
+DEMO_PROJECT = "home-lab-v1"
 
 
 class Workbench:
@@ -44,6 +45,7 @@ class Workbench:
         return {"csrf":self.csrf,"settings":self.settings(),"manifest":self.dataset.manifest,
                 "scenarios":self.dataset.scenarios,"projects":self.service.store.all("project"),
                 "requirements":self.service.store.all("requirement"),
+                "demo_project_id":DEMO_PROJECT,
                 "home_lab":self.dataset.home_lab.get("kit") if self.dataset.home_lab else None}
 
     def post(self,path,body):

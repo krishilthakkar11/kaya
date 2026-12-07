@@ -1,8 +1,8 @@
-import { $, bind, loadWorkbench, message, notice, projectOptions, state } from './ui/workbench.js';
+import { $, bind, loadWorkbench, message, notice, state } from './ui/workbench.js';
 import { openSource } from './ui/evidence.js';
 import { resetPlacement, selectPlacementFile, verifyPlacement } from './ui/placement.js';
-import { askProject, resetAnswer, selectAskFile, updateAskProject, updateAskType } from './ui/ask.js';
-import { evaluate, importProject, renderLibrary } from './ui/library.js';
+import { askProject, selectAskFile, updateAskProject, updateAskType } from './ui/ask.js';
+import { evaluate, renderLibrary } from './ui/library.js';
 import { saveSettings, updateModelPlaceholder, updateSettings } from './ui/settings.js';
 
 const pageNames = {placement:'Final Check',ask:'Ask Project',library:'Test Data Library',settings:'Model Settings'};
@@ -31,24 +31,25 @@ function page(name, focus=false) {
 async function init() {
   await loadWorkbench();
   const params=new URLSearchParams(window.location.search);
-  const requestedProject=params.get('project');
-  const defaultProject=state.projects.some(p=>p.project_id===requestedProject) ? requestedProject
-    : state.manifest.projects.find(p=>p.split==='development')?.id;
-  projectOptions('#placement-project',defaultProject);
-  projectOptions('#ask-project',defaultProject);
+  const project=state.manifest.projects.find(p=>p.id===state.demo_project_id);
+  document.querySelectorAll('[data-demo-project]').forEach(label=>label.textContent=project?.name || state.demo_project_id);
   $('#ask-check-type').value=params.get('check')==='placement'?'placement':'general';
   document.querySelectorAll('.page h1').forEach(heading=>heading.tabIndex=-1);
   updateSettings();
   updateAskProject();
-  renderLibrary();
-  page(params.get('page')!=='placement' && (params.has('project') || params.has('check')) ? 'ask' : 'placement');
+  renderLibrary(project);
+  const requestedPage=params.get('page');
+  const initialPage=Object.hasOwn(pageNames,requestedPage) ? requestedPage
+    : params.has('project') || params.has('check') ? 'ask' : 'placement';
+  page(initialPage);
   if (handlersBound) return;
   handlersBound=true;
-  document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>page(button.dataset.page,true)));
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('[data-page]');
+    if (button) page(button.dataset.page,true);
+  });
   $('#settings-return').addEventListener('click',()=>page(settingsReturn,true));
   bind('#placement-form','submit',verifyPlacement);
-  bind('#placement-project','change',resetPlacement);
-  bind('#placement-purpose','change',resetPlacement);
   $('#placement-file').addEventListener('change',e=>selectPlacementFile(e.target.files[0]));
   $('#placement-clear').addEventListener('click',()=>{
     $('#placement-file').value='';
@@ -57,12 +58,7 @@ async function init() {
   });
   $('#placement-new').addEventListener('click',()=>{
     resetPlacement();
-    $('#placement-project').focus();
-  });
-  $('#ask-project').addEventListener('change',()=>{
-    updateAskProject();
-    resetAnswer();
-    message('#ask-form-error','');
+    $('#placement-file').focus();
   });
   $('#ask-check-type').addEventListener('change',updateAskType);
   bind('#ask-examples','click',e=>{
@@ -84,16 +80,6 @@ async function init() {
     $('#model-id').value='';
     updateModelPlaceholder();
     message('#settings-feedback','');
-  });
-  bind('#project-upload','change',importProject);
-  $('#project-library').addEventListener('click',e=>{
-    const button=e.target.closest('[data-ask-project]');
-    if (!button) return;
-    if (!$('#ask-result').hasAttribute('aria-busy')) {
-      $('#ask-project').value=button.dataset.askProject;
-      $('#ask-project').dispatchEvent(new Event('change'));
-    }
-    page('ask',true);
   });
   bind('#settings-form','submit',e=>{e.preventDefault();return saveSettings();});
   bind('#clear-key','click',()=>saveSettings(true));

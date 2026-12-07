@@ -158,8 +158,10 @@ def main():
     write("dataset/home-lab/photo-cases.json",cases)
     write("dataset/home-lab/expected/answers.json",answers)
     guide=ROOT/"web/home-lab.html"
-    names={p["id"]:p["name"] for p in manifest["projects"]}
-    rows="".join(f'<tr><td>{html.escape(c["filename"])}</td><td>{html.escape(c["setup"])}</td><td><a href="/?project={html.escape(c["request"]["project_id"])}&amp;check=placement">{html.escape(names[c["request"]["project_id"]])}</a></td></tr>' for c in cases)
+    rows="".join(
+        f'<tr><td>{html.escape(c["filename"])}</td><td>{html.escape(c["setup"])}</td></tr>'
+        for c in cases if c["request"]["project_id"] == manifest["kit"]["project_id"]
+    )
     guide.write_text(re.sub(r'<!-- HOME_CASES_START -->.*?<!-- HOME_CASES_END -->','<!-- HOME_CASES_START -->'+rows+'<!-- HOME_CASES_END -->',guide.read_text(encoding="utf-8"),flags=re.S),encoding="utf-8")
     print(f"Built {len(variants)} mock projects, 2 synthetic text meetings, 20 photo test cases and 4 printable label pages. No photos or AI calls were generated.")
 

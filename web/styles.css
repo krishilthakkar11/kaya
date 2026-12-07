@@ -158,20 +158,23 @@ main { margin-left: var(--sidebar-width); min-height: 100vh; }
 .work-layout { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); align-items: start; gap: 22px; }
 .workflow { display: grid; gap: 19px; }
 .step + .step, .form-actions { padding-top: 19px; border-top: 1px solid var(--line); }
-.step h2 { display: flex; align-items: center; gap: 9px; min-height: 28px; margin-bottom: 12px; }
-.step h2 small { margin-left: auto; color: var(--muted); font-weight: 450; }
-.step-number {
-  display: inline-grid;
-  width: 27px;
-  height: 27px;
-  flex: none;
-  place-items: center;
-  border-radius: 8px;
+.step h2 { margin-bottom: 12px; }
+.check-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 0;
+  padding: 12px 14px;
   background: var(--tint);
-  color: var(--accent-dark);
-  font-size: .82rem;
-  font-weight: 750;
+  border-radius: 9px;
 }
+.check-scope dt, .scope-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: .78rem; }
+.check-scope dd, .check-scope strong { margin: 0; font-size: .92rem; font-weight: 710; }
+.check-scope .help { margin-top: 4px; }
+.ask-options { margin: 0; }
+.ask-options > summary .help { margin-left: 7px; font-size: .78rem; font-weight: 450; }
+.ask-options .upload-field { margin-top: 12px; }
+#ask-location-hint { margin-top: 10px; }
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 label { display: block; margin: 10px 0 6px; color: var(--ink); font-size: .86rem; font-weight: 650; }
 .field-grid label { margin-top: 0; }
@@ -301,18 +304,18 @@ pre { padding: 12px; background: #f4f7f4; color: #30483c; border-radius: 8px; ma
 .answer-reference p { color: var(--muted); margin-top: 4px; }
 .answer-reference button { flex: none; }
 
-.library-actions, .stats-grid, .project-library { display: grid; gap: 14px; }
-.library-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.library-actions h2, .library-actions .help { margin-bottom: 9px; }
-.library-actions label { margin-top: 0; }
-.library-actions .text-button { display: flex; }
-.stats-grid { grid-template-columns: repeat(4, 1fr); margin: 14px 0; }
-.stat { padding: 13px 15px; background: var(--tint); border: 1px solid var(--line); border-radius: 9px; }
-.stat strong { display: block; font-size: 1.4rem; }
-.stat span { color: var(--muted); font-size: .83rem; }
-.project-library { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.library-project img { width: 100%; height: 145px; object-fit: contain; background: #f5f8f5; border-radius: 8px; }
+.library-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.library-project { display: grid; grid-template-columns: minmax(96px, 180px) minmax(0, 1fr); align-items: center; gap: 17px; margin-top: 11px; }
+.library-project img { width: 100%; max-height: 108px; object-fit: contain; background: #f5f8f5; border-radius: 8px; }
 .library-project .text-button { margin-top: 6px; }
+.library-tools { margin-top: 16px; }
+.library-tools > summary { color: var(--accent-dark); font-weight: 680; }
+.library-actions { margin-top: 16px; }
+.library-actions .help { margin: 6px 0 9px; }
 #evaluation-card { margin-top: 16px; }
 #evaluation-card > p { margin: 7px 0; }
 .evaluation-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .88rem; }
@@ -367,7 +370,6 @@ dialog::backdrop { background: #142b23bd; }
 @media (max-width: 900px) {
   .work-layout { grid-template-columns: 1fr; }
   .workflow .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .library-actions { grid-template-columns: 1fr; }
 }
 @media (max-width: 740px) {
   .sidebar { position: static; width: auto; padding: 14px 15px 8px; }
@@ -382,8 +384,7 @@ dialog::backdrop { background: #142b23bd; }
 }
 @media (max-width: 440px) {
   .field-grid, .workflow .field-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .project-library { grid-template-columns: 1fr; }
+  .library-actions, .library-project { grid-template-columns: 1fr; }
   .comparison div { padding: 8px 6px; }
   .comparison dd { font-size: .82rem; }
   .answer-reference { flex-wrap: wrap; gap: 2px; }

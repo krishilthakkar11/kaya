@@ -70,8 +70,3 @@ export function showFailedResult(target, heading, error, retry) {
 export function setBusy(form, busy) {
   for (const control of form.elements) control.disabled = busy;
 }
-
-export function projectOptions(selector, current) {
-  $(selector).innerHTML=state.projects.map(p=>`<option value="${esc(p.project_id)}">${esc(state.manifest.projects.find(m=>m.id===p.project_id)?.name||p.project_id)}</option>`).join('');
-  if(current) $(selector).value=current;
-}

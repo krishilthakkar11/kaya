@@ -6,9 +6,6 @@ const defaultModels = {gemini:'gemini-3.8-flash',anthropic:'claude-sonnet-5-5'};
 
 export function updateSettings() {
   const providerName = {gemini:'Gemini',openai:'OpenAI',anthropic:'Claude'}[state.settings.provider] || nice(state.settings.provider);
-  $('#placement-model').textContent = state.settings.configured
-    ? `Checking sends the photo or video frames to ${providerName}. API charges may apply.`
-    : 'Connect a vision model to run this check. You can preview your file now.';
   $('#model-status').textContent=state.settings.configured?'Model configured':'Offline mode';
   $('#model-status').classList.toggle('ready',state.settings.configured);
   $('#settings-badge').textContent=state.settings.configured?'Key configured':'No key configured';
@@ -19,7 +16,6 @@ export function updateSettings() {
   $('#ask-model-note').textContent=state.settings.configured
     ? `Asking sends relevant project records and any attached photo or sampled video frames to ${providerName}. API charges may apply.`
     : 'Connect a model to send your question. You can prepare your draft now.';
-  $('#placement-settings').hidden=state.settings.configured;
   $('#ask-settings').hidden=state.settings.configured;
   syncAskSubmit();
   syncPlacement();

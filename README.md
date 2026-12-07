@@ -1,6 +1,6 @@
 # Site Context - Kaya Track 02 test workbench
 
-Home testing kit: open `http://127.0.0.1:8766/home-lab.html`. Four mock projects, printable labels, and 20 photo cases are included; see `dataset/home-lab/README.md`. Select **Check the equipment's location** for strict identity-and-room checks. Offline checks and missing photos are not reported as vision accuracy.
+The web demo uses **Home lab - original allocations**. Open the [home testing guide](http://127.0.0.1:8766/home-lab.html) for printable labels and camera exercises. The full evaluation kit is documented in `dataset/home-lab/README.md`.
 
 A local web interface and MCP server for checking deliveries and equipment locations against supplied project records, and retrieving sourced meeting decisions. This prototype is not connected to Kaya production systems.
 
@@ -28,11 +28,10 @@ Open [the local workbench](http://127.0.0.1:8766) if the browser does not open a
 
 ### Use the workbench
 
-1. **Try the offline checks.** Open **Test Data Library** and run the reserved test cases. You can also inspect sample purchase orders, plans, project records and meeting evidence.
+1. **Explore the project records.** In the **Test Data Library**, open the purchase order and room assignments. Expand **Practice and testing tools** for printable labels and offline workflow tests.
 2. **Enable hosted checks with your own key.** Open **Model Settings**, choose **Google Gemini**, **OpenAI**, or **Anthropic Claude**, enter your model ID and API key, and select **Save model settings**. This setting lasts for the running server session. For a persistent local setup, copy `.env.example` to `.env`, add your own key and model, and restart. The repository and submission use an empty key template. Keep your `.env` and local `runtime/` data private.
-3. **Run Final Check.** Choose a project and installation or storage. Upload a JPEG, PNG or WebP up to 6 MB, or an MP4 up to 30 seconds and 18 MB. Show the asset tag and the current room sign. Preview the upload and run the check. Read the observed and assigned locations, evidence confidence, cited frames, and next action. Use **Export JSON** for the evidence and timing report.
-4. **Ask Project.** Select a project, enter a question, and optionally attach a photo or MP4. Open the answer sources to inspect the record or evidence behind the response.
-5. **Print or import.** Print [the equipment sticker sheets](dataset/documents/stickers/all-project-sticker-sheets.zip) at 100% and use the separate door markers. To test your own non-sensitive data, import a project JSON snapshot in **Test Data Library**.
+3. **Check your own evidence.** Final Check uses the original Home lab record and its installation assignments. Upload a JPEG, PNG or WebP up to 6 MB, or an MP4 up to 30 seconds and 18 MB. Show the asset tag and the current room sign. Preview the upload and run the check. Read the observed and assigned locations, evidence confidence, cited frames, and next action. Use **Export JSON** for the evidence and timing report.
+4. **Ask Project.** Enter a question about the original Home lab record or start with an example. Open **Add evidence or check details** to attach a photo or MP4. Open the answer sources to inspect the record or evidence behind the response.
 
 ### Connect an MCP client
 
@@ -102,7 +101,7 @@ The adapter reports model, token usage, and latency. Approximate cost requires t
 
 ## MCP
 
-**FinalCheck** opens on the workbench home screen. Select a project and storage or installation, then upload one JPEG, PNG, WebP (up to 6 MB), or MP4 (up to 18 MB, 30 seconds, 4K). Show the unique asset ID on the item or its box and the fixed room sign. In a video, hold each label steady and keep a continuous view from the sign to the item inside the room. An incidental hand or background person does not affect the placement check. Install FFmpeg and ffprobe on PATH for video. Up to eight timestamped frames go to the configured vision model in one call. The submitted photo or clip remains available in the browser for reviewing this result.
+**FinalCheck** opens on the workbench home screen. Use the original Home lab installation assignments and upload one JPEG, PNG, WebP (up to 6 MB), or MP4 (up to 18 MB, 30 seconds, 4K). Show the unique asset ID on the item or its box and the fixed room sign. In a video, hold each label steady and keep a continuous view from the sign to the item inside the room. An incidental hand or background person does not affect the placement check. Install FFmpeg and ffprobe on PATH for video. Up to eight timestamped frames go to the configured vision model in one call. The submitted photo or clip remains available in the browser for reviewing this result.
 
 Call the same workflow through MCP with `verify_material_placement` or POST to `/api/verify-material-placement`. The MCP arguments wrap the following fields in `request`; the web endpoint accepts them directly. Set `project_id`, optional `delivery_id`, `purpose` (`storage` or `installation`), `mime_type`, and `media_base64` (raw base64 without a data URL prefix). Import your project allocation snapshot first when starting with an empty MCP database.
 
@@ -112,7 +111,7 @@ The supervisor can ask Amber whether Northstar Facilities’ December 5 delivery
 
 The sample resolves to project `home-lab-v1`, delivery `DEMO-DLV-1205` and assets `UNIT-A` and `UNIT-B`. Pass the resolved project and delivery IDs to `verify_material_placement`, along with the assignment purpose and one capture for the asset being checked. Report the outcome for that asset. Checking a whole delivery requires evidence for each asset in scope. The web workbench seeds the fictional delivery references on startup. For other deliveries, import records with `import_delivery_reference` after importing the project. Amber or its connected app supplies the media when it calls the tool.
 
-The server compares the observed IDs against the selected project and purpose, and returns a sourced match, mismatch, unresolved evidence or record conflict. Separate views establish placement only when video continuity clearly links the asset and room. Confidence is a heuristic. For example, try project `home-lab-v1` in the web app with the printable labels from the home lab. Upload a view of UNIT-A and ROOM-405 for installation, then try the same evidence against `home-lab-changed-v2`.
+The server compares the observed IDs against the selected project and purpose, and returns a sourced match, mismatch, unresolved evidence or record conflict. Separate views establish placement only when video continuity clearly links the asset and room. Confidence is a heuristic. In the web demo, a view of UNIT-A and ROOM-405 should match its installation assignment. The changed record `home-lab-changed-v2` remains available through MCP and the evaluation tools.
 
 The web interface and MCP server share service logic and the default persistent database, `runtime/site-context.sqlite3`. Starting the web app seeds the generated default records. Scenario-specific meeting updates remain isolated.
 
@@ -223,7 +222,7 @@ If the page reports that it cannot reach the backend, confirm that the web serve
 
 ## Ask Project with a configured model
 
-Open **Ask project**, choose a project database and enter a question. Optionally attach a JPEG, PNG or WebP up to 6 MB, or an MP4 up to 30 seconds, 18 MB, and 4K. Video needs FFmpeg and ffprobe on PATH. The model receives up to eight sampled frames, and the accepted clip is saved locally for playback from the answer. Add a confirmed room/zone and asset ID for placement, or select a shipment for delivery reconciliation. Click **Ask project**. Answers include expandable citations with exact quotes and the retrieved database record. Missing context and conflicting records stay visible. Questions are independent; include the asset or order ID again in follow-ups.
+Open **Ask Project** and enter a question about the original Home lab record. Optionally attach a JPEG, PNG or WebP up to 6 MB, or an MP4 up to 30 seconds, 18 MB, and 4K. Video needs FFmpeg and ffprobe on PATH. The model receives up to eight sampled frames, and the accepted clip is saved locally for playback from the answer. Add a confirmed room/zone and asset ID for placement, or select a shipment for delivery reconciliation. Click **Ask project**. Answers include expandable citations with exact quotes and the retrieved database record. Missing context and conflicting records stay visible. Questions are independent; include the asset or order ID again in follow-ups.
 
 Ask Project uses the provider configured in [Model settings](#optional-model-configuration). Gemini requests use Google’s compatibility endpoint, OpenAI requests use the Responses API, and Claude requests use Anthropic’s Messages API.
 

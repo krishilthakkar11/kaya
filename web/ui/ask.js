@@ -4,19 +4,13 @@ import { confidenceLine, renderResult } from './reports.js';
 
 const time = seconds => `${Math.floor(seconds / 60).toString().padStart(2,'0')}:${Math.floor(seconds % 60).toString().padStart(2,'0')}`;
 let askEvidence;
-const emptyAnswer = $('#ask-result').innerHTML;
-
-export function resetAnswer() {
-  $('#ask-result').innerHTML = emptyAnswer;
-}
-
 export function syncAskSubmit() {
   $('#ask-submit').disabled=!state.settings.configured || $('#ask-result').hasAttribute('aria-busy')
-    || $('#project-upload').disabled || !$('#ask-file-error').hidden;
+    || !$('#ask-file-error').hidden;
 }
 
 export function updateAskProject() {
-  const p=state.projects.find(p=>p.project_id===$('#ask-project').value);
+  const p=state.projects.find(p=>p.project_id===state.demo_project_id);
   $('#ask-shipment').innerHTML='<option value="">No delivery comparison</option>'+(p?.shipments||[]).map(s=>`<option value="${esc(s.shipment_id)}">${esc(s.shipment_id)}</option>`).join('');
   $('#ask-asset').value='';$('#ask-location').value='';
   $('#ask-context-note').textContent=p?`Order ${p.order_id} · ${p.order_lines.length} order lines · ${p.allocations.length} room assignments${p.sample_data?' · sample data':''}`:'';
@@ -26,15 +20,18 @@ export function updateAskProject() {
   updateAskType();
 }
 export function updateAskType() {
-  const p=state.projects.find(p=>p.project_id===$('#ask-project').value);
+  const p=state.projects.find(p=>p.project_id===state.demo_project_id);
   const placement=$('#ask-check-type').value==='placement';
   $('#ask-location-hint').hidden=!placement;
-  if (placement) $('#ask-context').open=true;
+  if (placement) {
+    $('.ask-options').open=true;
+    $('#ask-context').open=true;
+  }
   const asset=p?.allocations[0]?.asset_id;
   const questions=placement ? ['Does this exact unit belong in this room?']
     : [asset?`Where should ${asset} be installed?`:'What locations are recorded?',
       p?.order_id?`What is due for order ${p.order_id}?`:'What is due for delivery?',
-      asset?`What was decided about storing ${asset}?`:'What decisions are recorded?'];
+      p?.shipments[0]?`What is expected in ${p.shipments[0].shipment_id}?`:'What decisions are recorded?'];
   $('#ask-examples').innerHTML=questions.map(q=>`<button type="button" class="source-chip" data-question="${esc(q)}">${esc(q)}</button>`).join('');
 }
 
@@ -122,11 +119,11 @@ export async function askProject(event) {
     return;
   }
   const target=$('#ask-result');
-  const project=$('#ask-project').selectedOptions[0]?.textContent;
+  const project=$('#ask-form [data-demo-project]').textContent;
   const request={
-    project_id:$('#ask-project').value, question, check_type:$('#ask-check-type').value,
+    project_id:state.demo_project_id, question, check_type:$('#ask-check-type').value,
     asset_id:$('#ask-asset').value.trim(), location_id:$('#ask-location').value.trim(),
-    purpose:$('#ask-purpose').value, shipment_id:$('#ask-shipment').value
+    purpose:'installation', shipment_id:$('#ask-shipment').value
   };
   message('#ask-form-error','');
   setBusy(form,true);
